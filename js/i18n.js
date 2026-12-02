@@ -629,6 +629,7 @@
     "proposer.form.type.community": { fr: "Communauté (groupe, association, collectif...)", en: "Community (group, association, collective...)" },
     "proposer.form.type.school": { fr: "Établissement (école, université, centre de formation)", en: "Institution (school, university, training center)" },
     "proposer.form.type.company": { fr: "Entreprise (employeur, offre de stage ou d'emploi)", en: "Company (employer, internship or job offer)" },
+    "proposer.form.type.project": { fr: "Réalisation (application, site, outil publié)", en: "Project (published app, website or tool)" },
     "proposer.form.type.other": { fr: "Autre ressource", en: "Other resource" },
     "proposer.form.city": { fr: "Ville", en: "City" },
     "proposer.form.city.ph": { fr: "Ex : Lomé, Kara...", en: "e.g. Lomé, Kara..." },
