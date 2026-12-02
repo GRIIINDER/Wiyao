@@ -1092,6 +1092,13 @@
     "temoin.s2.i4.p": { fr: "Applications et services numériques pour la santé.", en: "Digital applications and services for healthcare." },
     "temoin.s2.i5.p": { fr: "Technologies éducatives : comme WIYAO.", en: "Educational technology: like WIYAO." },
 
+    "temoin.s4.h2": { fr: "Fait au Togo", en: "Made in Togo" },
+    "temoin.s4.intro": { fr: "Des applications, des sites et des outils publiés par des développeurs basés au Togo. Chacun s'apprend : la roadmap WIYAO qui y mène est indiquée. Tu as publié le tien ? <a href=\"proposer.html\">Propose-le</a>. Une réalisation est retirée sur simple demande de son auteur.", en: "Apps, websites and tools published by developers based in Togo. Each one can be learned: the WIYAO roadmap that leads there is shown. Published yours? <a href=\"proposer.html\">Suggest it</a>. Any project is removed at its author's request." },
+    "temoin.s4.learn": { fr: "Ça s'apprend :", en: "Learn it:" },
+    "temoin.s4.r1.p": { fr: "Affiche en direct l'écran d'un téléphone sur un ordinateur, sans câble ni compte.", en: "Shows a phone's screen live on a computer, with no cable and no account." },
+    "temoin.s4.r1.meta": { fr: "Application Android · PTOKE Studio, Lomé", en: "Android app · PTOKE Studio, Lomé" },
+    "temoin.s4.r1.learn": { fr: "roadmap Développement Mobile", en: "Mobile Development roadmap" },
+    "temoin.s4.r1.source": { fr: "Fiche Google Play", en: "Google Play listing" },
     "temoin.s3.h2": { fr: "Ils l'ont fait", en: "They did it" },
     "temoin.s3.desc": {
       fr: "Des togolais·es qui ont construit une carrière ou une entreprise dans la tech : parcours vérifiés et sourcés, pas des exemples inventés.",
