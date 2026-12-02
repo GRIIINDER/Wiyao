@@ -28,3 +28,10 @@ watch-report.md
 watch-summary.txt
 watch-previous.md
 watch-issue.txt
+
+# Documents internes du dépôt (notes du projet, README, politique de sécurité) :
+# jamais servis sur le site public (2026-12-02). La politique de divulgation
+# publique reste .well-known/security.txt.
+CLAUDE.md
+README.md
+SECURITY.md

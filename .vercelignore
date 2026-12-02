@@ -7,3 +7,8 @@ worker
 wrangler.jsonc
 _headers
 .assetsignore
+
+# Documents internes du dépôt : jamais servis sur le site public (2026-12-02).
+CLAUDE.md
+README.md
+SECURITY.md
