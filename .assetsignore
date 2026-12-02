@@ -35,3 +35,6 @@ watch-issue.txt
 CLAUDE.md
 README.md
 SECURITY.md
+
+# Documents de conception (docs/) : jamais servis sur le site public.
+docs
