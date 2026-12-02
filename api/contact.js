@@ -21,7 +21,7 @@ const DEFAULT_FROM = "WIYAO <onboarding@resend.dev>";
 const MAX_BODY_CHARS = 12000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
-const PROPOSAL_TYPES = ["Événement", "Communauté", "Établissement", "Entreprise", "Autre ressource"];
+const PROPOSAL_TYPES = ["Événement", "Communauté", "Établissement", "Entreprise", "Réalisation", "Autre ressource"];
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 
 // Limite simple par adresse IP, gardée en mémoire de l'instance (Vercel

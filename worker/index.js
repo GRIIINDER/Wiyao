@@ -21,7 +21,7 @@ const DEFAULT_FROM = "WIYAO <onboarding@resend.dev>";
 const MAX_BODY_CHARS = 12000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
-const PROPOSAL_TYPES = ["Événement", "Communauté", "Établissement", "Entreprise", "Autre ressource"];
+const PROPOSAL_TYPES = ["Événement", "Communauté", "Établissement", "Entreprise", "Réalisation", "Autre ressource"];
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 
 // En-têtes des réponses du Worker : `_headers` ne s'applique qu'aux fichiers
