@@ -2637,6 +2637,11 @@ main .school-details summary * {
   color: var(--text-muted);
 }
 
+/* Paragraphe d'exemple sous le texte d'une fiche (ex. WoeLab dans « Hubs et incubateurs ») */
+.eco-item p.eco-extra {
+  margin-top: 10px;
+}
+
 .eco-link {
   display: inline-block;
   margin-top: 8px;

@@ -1352,6 +1352,10 @@
       fr: "Djanta Tech Hub, Nunya-Lab, CUBE et les autres incubateurs togolais accompagnent aussi bien la création de projet que l'accès à un premier stage pratique.",
       en: "Djanta Tech Hub, Nunya-Lab, CUBE and other Togolese incubators support both starting a project and landing a first hands-on internship.",
     },
+    "stages.s3.i1.woelab": {
+      fr: "WoeLab, à HubCity (Baguida, Lomé), ouvre par exemple des stages par cohortes, de 6 mois renouvelables, pour les étudiants en fin de cycle et les jeunes diplômés : développement web et mobile, communication et création de contenus, graphisme et design, entre autres. Le dernier appel a fermé le 1er décembre 2026 ; la date du prochain n'est pas encore annoncée. Source : <a href=\"https://forms.gle/AhpAS45cqEQGo6BQA\" target=\"_blank\" rel=\"noopener\">appel à stagiaires de WoeLab (formulaire clos)</a>.",
+      en: "WoeLab, at HubCity (Baguida, Lomé), for example offers internships in cohorts, lasting 6 months and renewable, for final-year students and recent graduates: web and mobile development, communication and content creation, graphic design, among others. The last call closed on December 1, 2026; the date of the next one has not been announced yet. Source: <a href=\"https://forms.gle/AhpAS45cqEQGo6BQA\" target=\"_blank\" rel=\"noopener\">WoeLab's call for interns (form now closed)</a>.",
+    },
     "stages.s3.i1.link": { fr: "Voir les hubs et incubateurs", en: "See the hubs and incubators" },
     "stages.s3.i2.h4": { fr: "Communautés tech", en: "Tech communities" },
     "stages.s3.i2.p": {
