@@ -1,4 +1,4 @@
-const CACHE_NAME = "wiyao-v477";
+const CACHE_NAME = "wiyao-v478";
 
 const PRECACHE_URLS = [
   "index.html",
