@@ -766,7 +766,7 @@
     const toolbar = document.querySelector(".roadmap-toolbar");
     if (toolbar) header.appendChild(toolbar);
 
-    // Bandeau défilant façon MoonShot : les étapes de cette roadmap, sans
+    // Bandeau défilant : les étapes de cette roadmap, sans
     // leur numéro (mise en mouvement par nav.js).
     const marquee = buildMarquee(rm.sections.map((s) => tField(s, "title").replace(/^\d+\.\s*/, "")), isEn);
     container.appendChild(marquee);

@@ -395,7 +395,7 @@
   }, { threshold: 0.15 }).observe(quiz);
 })();
 
-// Bandeaux défilants (façon MoonShot) - WIYAO
+// Bandeaux défilants - WIYAO
 // La liste est recopiée jusqu'à couvrir l'écran le plus large, puis doublée :
 // la piste glisse de la moitié de sa largeur, en boucle sans à-coup. Vitesse
 // constante quelle que soit la langue. Le bouton pause garde le bandeau
@@ -460,7 +460,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-marquee]"), initMarquee);
 })();
 
-// Bouton flottant du test d'orientation (façon « Get Tickets » de MoonShot) - WIYAO
+// Bouton flottant du test d'orientation - WIYAO
 // Remplace le bouton de l'en-tête : en bas à gauche de l'écran sur toutes les
 // pages, sauf le test lui-même et une roadmap (le test est dans le menu).
 (function () {

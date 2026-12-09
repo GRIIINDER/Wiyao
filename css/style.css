@@ -21,7 +21,7 @@
 }
 
 /* Police des titres : Bricolage Grotesque (2026-10-31, à la demande de
-   l'utilisateur, à la place d'Argentum Sans, la police de MoonShot), police
+   l'utilisateur), police
    libre (SIL OFL 1.1, licence dans fonts/) récupérée sur Google Fonts et
    hébergée ici. Fichier variable : graisses 200 à 800 et taille optique
    (opsz) réglée automatiquement par le navigateur. Texte en Urbanist. */
@@ -3878,13 +3878,11 @@ textarea {
   }
 }
 
-/* ── Style graphique façon MoonShot by TechCabal (2026-10-31, à la demande
-   de l'utilisateur), transposé sur le fond sombre : boutons à trait épais
-   et ombre dure décalée, cartes en grille à bordures partagées, grands
-   titres de section en capitales, bandeau défilant sur l'accueil. Le trait
-   (« encre ») est la couleur du texte, comme le bleu marine de MoonShot
-   sur fond clair. Placé après les règles de survol et d'appui pour
-   l'emporter. */
+/* ── Style graphique (2026-10-31, à la demande de l'utilisateur) : boutons
+   à trait épais et ombre dure décalée, cartes en grille à bordures
+   partagées, grands titres de section en capitales, bandeau défilant sur
+   l'accueil. Le trait (« encre ») est la couleur du texte. Placé après les
+   règles de survol et d'appui pour l'emporter. */
 :root {
   --ink: var(--tk-text);
   --grid-line: var(--w-ink);
@@ -4033,8 +4031,7 @@ a.card:hover {
   transform: none;
 }
 
-/* Titres de carte en capitales, comme les « content tracks » de MoonShot.
-   Les titres d'actualité, qui sont des phrases, restent en casse normale. */
+/* Titres de carte en capitales. Les titres d'actualité, qui sont des phrases, restent en casse normale. */
 .card h3:not(.actu-card-title),
 .eco-item :is(h3, h4) {
   text-transform: uppercase;
@@ -4181,18 +4178,10 @@ main .marquee-list li {
 }
 
 /* ══ Thème clair WIYAO (2026-10-31) ══
-   Né d'une reprise du style de MoonShot by TechCabal, puis rendu propre à
-   WIYAO le même jour à la demande de l'utilisateur : palette « Couleurs du
-   Togo », titres en Bricolage Grotesque, ombres vers la droite, flèches en
-   pastille et losanges des bandeaux (voir « Signature WIYAO »).
-   Historique : 
-   À la demande de l'utilisateur, WIYAO reprend tout le style de MoonShot :
-   fond crème, texte et traits bleu marine, grandes bandes de couleur
-   (orange en haut de page, marine pour les bandeaux, blanc / crème /
-   violet / rose / turquoise pour les sections), titres très gras en
-   Argentum Sans, texte en Urbanist. Seul le style est recréé : aucune image,
-   illustration ni logo de TechCabal. Placé en fin de feuille pour primer
-   sur les règles du thème sombre. */
+   Thème clair et coloré propre à WIYAO : palette du drapeau togolais,
+   titres en Bricolage Grotesque, texte en Urbanist, ombres vers la droite,
+   flèches en pastille (voir « Signature WIYAO »). Placé en fin de feuille
+   pour primer sur les anciennes règles du thème sombre. */
 body {
   font-family: var(--font-text);
   font-weight: 400;
@@ -4203,7 +4192,7 @@ body {
   font-family: var(--font-display);
 }
 
-/* Comme sur MoonShot, le bouton flottant et les titres du pied de page
+/* Le bouton flottant et les titres du pied de page
    restent en Urbanist gras. */
 .cta-float,
 .footer-col h2 {
@@ -4277,7 +4266,7 @@ header.site-header.is-menu-open .site-header-top {
   font-size: 28px;
   font-weight: 800;
   line-height: 34px;
-  /* Lettres espacées comme le logo MOONSHOT ; la marge négative retire
+  /* Lettres espacées ; la marge négative retire
      l'espace ajouté après la dernière lettre. */
   letter-spacing: 0.18em;
   margin-right: -0.18em;
@@ -4522,7 +4511,7 @@ header.site-header :focus-visible {
 }
 
 /* ── Une couleur par rubrique (2026-10-31, à la demande de l'utilisateur,
-   pour ne pas reprendre l'enchaînement de couleurs de MoonShot ; couleurs
+   pour varier les couleurs d'une rubrique à l'autre ; couleurs
    du drapeau depuis le 2026-11-07) : la classe du <body> donne la couleur
    de la rubrique du menu. Parcours en vert, Opportunités en jaune,
    Communauté en rouge, Contact en blanc ; l'accueil et les pages hors menu
@@ -5329,8 +5318,7 @@ main .dates-ref-note {
   }
 }
 
-/* ── Signature WIYAO (2026-10-31, à la demande de l'utilisateur, pour se
-   distinguer de MoonShot) : ombres dures portées en bas à droite, flèche
+/* ── Signature WIYAO (2026-10-31, à la demande de l'utilisateur) : ombres dures portées en bas à droite, flèche
    des boutons dans une pastille ronde vert nuit qui glisse au survol (au
    lieu d'une case accolée), bouton flottant vert (bandeaux défilants rythmés
    par des losanges jaunes jusqu'au 2026-11-07, retirés depuis). */
@@ -5448,7 +5436,7 @@ main .dates-ref-note {
   box-shadow: 0 0 0 3px rgba(0, 106, 78, 0.25);
 }
 
-/* ── Pied de page façon MoonShot (mesuré sur sa page, 2026-10-31) : bande
+/* ── Pied de page (2026-10-31) : bande
    marine depuis le passage à une couleur par rubrique (violette au départ ;
    les rayures qui l'annonçaient ont été retirées à la demande de
    l'utilisateur le même jour) ; colonnes de liens sur toute
@@ -5644,7 +5632,7 @@ footer.site-footer :focus-visible {
   outline-color: var(--focus);
 }
 
-/* ── Espacement et centrage de MoonShot, mesurés sur sa page : sections
+/* ── Espacement et centrage : sections
    aérées (80 à 120 px), grands titres et introductions centrés. Les longs
    textes, listes et grilles restent alignés à gauche ; les 4 pages de
    lecture gardent un espacement plus serré et leurs titres à gauche. */
@@ -5658,7 +5646,7 @@ main > .page-title-banner + .hero {
   padding-top: 96px;
 }
 
-/* Comme sur MoonShot, l'introduction occupe tout le premier écran, son
+/* L'introduction occupe tout le premier écran, son
    contenu centré dans la hauteur ; le bandeau défilant qui la suit reste
    visible en bas de l'écran, signe qu'il y a une suite. Hauteurs mesurées :
    en-tête 70 px (66 px sous 640 px), bandeau 28 px + 1,1 × sa police. */
@@ -5699,7 +5687,7 @@ main > .hero.hero-compact {
   padding-top: 24px;
 }
 
-/* En Argentum Sans capitales, un mot long (« D'INFORMATION ») dépassait
+/* En capitales, un mot long (« D'INFORMATION ») dépassait
    de l'écran à 40 px sur mobile : taille fluide et césure de secours. */
 #roadmap-detail > .roadmap-header h1 {
   font-size: clamp(26px, 14px + 4vw, 40px) !important;
