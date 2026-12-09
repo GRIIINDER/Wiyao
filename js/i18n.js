@@ -566,8 +566,8 @@
     },
     "mentions.s1.h2": { fr: "Éditeur du site", en: "Site publisher" },
     "mentions.s1.p1": {
-      fr: 'WIYAO est un projet communautaire indépendant, sans statut commercial, édité et maintenu à titre personnel par <a href="https://www.linkedin.com/in/credoahiafor/" target="_blank" rel="noopener">Crédo Ahiafor</a>. Il n\'est affilié à aucune administration ni institution togolaise citée sur le site.',
-      en: 'WIYAO is an independent community project, with no commercial status, published and maintained personally by <a href="https://www.linkedin.com/in/credoahiafor/" target="_blank" rel="noopener">Crédo Ahiafor</a>. It is not affiliated with any Togolese administration or institution mentioned on the site.',
+      fr: 'WIYAO fait partie d\'<a href="https://ouragrove.io/" target="_blank" rel="noopener">OuraGrove</a>, une initiative indépendante qui conçoit des outils éducatifs gratuits, fondée par Koffi Jean-Marie Amedjonekou. Il est édité et maintenu par <a href="https://www.linkedin.com/in/credoahiafor/" target="_blank" rel="noopener">Crédo Ahiafor</a>. Il n\'est affilié à aucune administration ni institution togolaise citée sur le site.',
+      en: 'WIYAO is part of <a href="https://ouragrove.io/" target="_blank" rel="noopener">OuraGrove</a>, an independent initiative that designs free educational tools, founded by Koffi Jean-Marie Amedjonekou. It is published and maintained by <a href="https://www.linkedin.com/in/credoahiafor/" target="_blank" rel="noopener">Crédo Ahiafor</a>. It is not affiliated with any Togolese administration or institution mentioned on the site.',
     },
     "mentions.s1.p2": {
       fr: "Crédo Ahiafor en est également le directeur de la publication, au sens du Code de la presse et de la communication (loi n°2020-001).",
