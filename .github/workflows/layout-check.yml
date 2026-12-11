@@ -6,7 +6,9 @@ name: Contrôle de mise en page
 # bandeau jamais recouvert, aucun débordement horizontal sur mobile.
 # Aucune dépendance npm : voir scripts/check-layout.js.
 # Vérifie aussi que sitemap.xml liste toutes les pages et les 89 roadmaps
-# (scripts/build-sitemap.js --check).
+# (scripts/build-sitemap.js --check) et que worker/roadmap-meta.json (balises de
+# partage des roadmaps, lues par le Worker) suit js/data.js
+# (scripts/build-roadmap-meta.js --check).
 on:
   push:
     branches: [main]
@@ -18,6 +20,8 @@ on:
       - "sw.js"
       - "scripts/check-layout.js"
       - "scripts/build-sitemap.js"
+      - "scripts/build-roadmap-meta.js"
+      - "worker/roadmap-meta.json"
       - "sitemap.xml"
       - ".github/workflows/layout-check.yml"
   pull_request:
@@ -29,6 +33,8 @@ on:
       - "sw.js"
       - "scripts/check-layout.js"
       - "scripts/build-sitemap.js"
+      - "scripts/build-roadmap-meta.js"
+      - "worker/roadmap-meta.json"
       - "sitemap.xml"
       - ".github/workflows/layout-check.yml"
   workflow_dispatch: {}
@@ -58,6 +64,9 @@ jobs:
 
       - name: Vérifier que le plan du site est à jour
         run: node scripts/build-sitemap.js --check
+
+      - name: Vérifier que les balises de partage des roadmaps sont à jour
+        run: node scripts/build-roadmap-meta.js --check
 
       - name: Vérifier la mise en page
         run: node scripts/check-layout.js

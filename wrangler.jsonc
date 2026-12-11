@@ -17,9 +17,10 @@
     // `page.html` : sans ceci, Cloudflare redirigerait /page.html vers /page.
     "html_handling": "none",
     "not_found_handling": "404-page",
-    // Le Worker ne tourne que pour le formulaire et pour « / » (avec
-    // html_handling "none", la racine ne sert plus index.html d'elle-même).
-    "run_worker_first": ["/api/*", "/"]
+    // Le Worker ne tourne que pour le formulaire, pour « / » (avec html_handling
+    // "none", la racine ne sert plus index.html d'elle-même) et pour roadmap.html
+    // (balises de partage propres à chaque roadmap, voir worker/index.js).
+    "run_worker_first": ["/api/*", "/", "/roadmap.html"]
   },
   "observability": {
     "enabled": true

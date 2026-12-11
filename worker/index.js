@@ -3,7 +3,12 @@
  * par Cloudflare (voir wrangler.jsonc) ; ce code ne tourne que pour :
  *   - POST /api/contact : formulaires Contact et Proposer, envoyés par e-mail
  *     via l'API de Resend (portage de api/contact.js, mêmes règles) ;
- *   - « / » : sert index.html (html_handling "none" ne le fait plus).
+ *   - « / » : sert index.html (html_handling "none" ne le fait plus) ;
+ *   - /roadmap.html?id=… : réécrit les balises de partage (titre, description,
+ *     og:*, twitter:*, adresse canonique) pour la roadmap demandée, d'après
+ *     worker/roadmap-meta.json (généré par scripts/build-roadmap-meta.js). Les
+ *     robots de WhatsApp, Facebook, LinkedIn ou Slack ne lisent que le HTML
+ *     envoyé, pas ce qu'ajoute app.js.
  *
  * Rien n'est enregistré : pas de base de données, et le contenu du message
  * n'est jamais écrit dans les journaux.
@@ -15,6 +20,8 @@
  *   CONTACT_FROM    facultatif, expéditeur (par défaut l'adresse de test de
  *                   Resend, qui n'écrit qu'à l'adresse du compte Resend)
  */
+
+import ROADMAP_META from "./roadmap-meta.json";
 
 const DEFAULT_TO = "wiya.info@gmail.com";
 const DEFAULT_FROM = "WIYAO <onboarding@resend.dev>";
@@ -178,6 +185,57 @@ async function handleContact(request, env) {
   }
 }
 
+const SITE = "https://wiyao.app/";
+
+// Valeur d'attribut HTML : « & », guillemets et chevrons échappés.
+function attr(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// roadmap.html?id=<roadmap connue> : même page, balises de partage propres à
+// la roadmap. Identifiant inconnu ou absent : page servie telle quelle (app.js
+// y pose noindex). Les en-têtes de validation sont retirés : le corps dépend
+// de roadmap-meta.json, pas seulement du fichier statique.
+async function handleRoadmap(request, env) {
+  const url = new URL(request.url);
+  const id = url.searchParams.get("id");
+  if ((request.method !== "GET" && request.method !== "HEAD") || !id || !Object.prototype.hasOwnProperty.call(ROADMAP_META, id)) {
+    return env.ASSETS.fetch(request);
+  }
+  const meta = ROADMAP_META[id];
+  const title = meta.t + " - WIYAO";
+  const address = SITE + "roadmap.html?id=" + encodeURIComponent(id);
+
+  const headers = new Headers(request.headers);
+  headers.delete("If-None-Match");
+  headers.delete("If-Modified-Since");
+  const res = await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers }));
+  if (!res.ok || !(res.headers.get("Content-Type") || "").includes("text/html")) return res;
+
+  const content = (value) => ({ element: (el) => el.setAttribute("content", value) });
+  const rewriter = new HTMLRewriter()
+    .on("title", { element: (el) => el.setInnerContent(title) })
+    .on('meta[property="og:title"]', content(title))
+    .on('meta[name="twitter:title"]', content(title))
+    .on("head", {
+      element: (el) =>
+        el.append(
+          '<link rel="canonical" href="' + attr(address) + '"><meta property="og:url" content="' + attr(address) + '">',
+          { html: true }
+        ),
+    });
+  if (meta.d) {
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      rewriter.on(selector, content(meta.d));
+    }
+  }
+
+  const out = new Response(rewriter.transform(res).body, res);
+  out.headers.delete("ETag");
+  out.headers.delete("Content-Length");
+  return out;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -186,6 +244,7 @@ export default {
       url.pathname = "/index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
+    if (url.pathname === "/roadmap.html") return handleRoadmap(request, env);
     if (url.pathname.startsWith("/api/")) return json(404, { error: "not_found" });
     return env.ASSETS.fetch(request);
   },

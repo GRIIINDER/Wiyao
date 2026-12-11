@@ -1,0 +1,358 @@
+{
+ "analyste-soc": {
+  "t": "Analyste SOC (Security Operations Center)",
+  "d": "Surveiller, détecter et répondre aux menaces de sécurité en temps réel, au cœur du dispositif de défense."
+ },
+ "api-design": {
+  "t": "API Design (REST)",
+  "d": "Concevoir des API cohérentes, prévisibles et agréables à utiliser."
+ },
+ "ar-vr-developer": {
+  "t": "Développeur AR/VR",
+  "d": "Créer des expériences immersives en réalité augmentée et virtuelle, entre programmation 3D et conception d'interaction."
+ },
+ "architecte-entreprise": {
+  "t": "Architecte d'Entreprise",
+  "d": "Aligner les systèmes d'information sur la stratégie d'une organisation, pour une vision cohérente et durable."
+ },
+ "architecte-logiciel": {
+  "t": "Architecte Logiciel",
+  "d": "Concevoir la structure technique de systèmes complexes et arbitrer les choix qui engagent leur avenir."
+ },
+ "auditeur-ssi": {
+  "t": "Auditeur en Sécurité des Systèmes d'Information",
+  "d": "Évaluer avec méthode la conformité et les vulnérabilités des systèmes d'une organisation."
+ },
+ "backend": {
+  "t": "Développeur Backend",
+  "d": "Langages, bases de données, architecture et sécurité : l'ingénierie invisible qui fait fonctionner les applications."
+ },
+ "blockchain-web3": {
+  "t": "Développeur Blockchain / Web3",
+  "d": "Construire des applications décentralisées et des smart contracts fiables et sécurisés."
+ },
+ "business-analyst-it": {
+  "t": "Business Analyst IT",
+  "d": "Traduire les besoins métier en exigences fonctionnelles précises pour les équipes techniques."
+ },
+ "cicd": {
+  "t": "CI/CD",
+  "d": "Automatiser les tests et le déploiement du code, pour livrer plus souvent et plus sereinement."
+ },
+ "cloud": {
+  "t": "Cloud (AWS / Azure / GCP)",
+  "d": "Les fondamentaux communs aux principaux fournisseurs de cloud, pour concevoir et déployer en ligne."
+ },
+ "community-manager": {
+  "t": "Community Manager",
+  "d": "Animer et faire grandir une communauté de marque sur les réseaux sociaux, avec méthode et constance."
+ },
+ "consultant-transfo-digitale": {
+  "t": "Consultant en Transformation Digitale",
+  "d": "Accompagner les organisations dans leur passage au numérique, de l'analyse des besoins à la conduite du changement."
+ },
+ "content-strategist": {
+  "t": "Content Strategist",
+  "d": "Définir sur le long terme la stratégie de contenu d'une marque, au service de ses objectifs et de son public."
+ },
+ "cpp": {
+  "t": "C++",
+  "d": "Un langage proche de la machine, taillé pour la performance : jeux, systèmes, finance."
+ },
+ "cto": {
+  "t": "CTO / Directeur Technique",
+  "d": "Définir et porter la vision technologique d'une organisation, de la stratégie aux équipes qui la réalisent."
+ },
+ "cyber": {
+  "t": "Cybersécurité & Réseaux",
+  "d": "Sécurité offensive, défensive et gouvernance : protéger les systèmes d'information face à des menaces en constante évolution."
+ },
+ "data-analyst": {
+  "t": "Data Analyst",
+  "d": "Transformer des données brutes en analyses claires qui éclairent la prise de décision."
+ },
+ "data-engineer": {
+  "t": "Data Engineer",
+  "d": "Construire les pipelines qui collectent, transforment et livrent une donnée fiable aux équipes qui l'exploitent."
+ },
+ "data-ia": {
+  "t": "Data & Intelligence Artificielle",
+  "d": "Des statistiques au machine learning appliqué : faire parler les données et concevoir des systèmes intelligents."
+ },
+ "dba": {
+  "t": "Administrateur de Bases de Données (DBA)",
+  "d": "Garantir la performance, la disponibilité et la sécurité des bases de données, patrimoine critique de toute organisation."
+ },
+ "devops": {
+  "t": "DevOps & Cloud",
+  "d": "Infrastructure, automatisation et exploitation : mener le code de la conception à la production, de manière fiable."
+ },
+ "devrel": {
+  "t": "Developer Advocate / DevRel Engineer",
+  "d": "Tisser le lien entre une entreprise tech et sa communauté de développeurs, par le contenu, l'écoute et la pédagogie."
+ },
+ "docker": {
+  "t": "Docker & Conteneurisation",
+  "d": "Empaqueter et exécuter des applications de manière reproductible, de la machine du développeur à la production."
+ },
+ "dpo": {
+  "t": "Data Protection Officer (DPO)",
+  "d": "Garantir la conformité d'une organisation en matière de protection des données personnelles."
+ },
+ "dsa": {
+  "t": "Data Structures & Algorithms",
+  "d": "Les fondamentaux algorithmiques qui structurent la pensée de tout développeur."
+ },
+ "dsi-responsable-informatique": {
+  "t": "Responsable Informatique / DSI",
+  "d": "Piloter la stratégie et les ressources informatiques d'une organisation au service de ses objectifs."
+ },
+ "ecommerce-manager": {
+  "t": "E-commerce Manager",
+  "d": "Piloter une boutique en ligne de bout en bout, de la mise en ligne des produits à la conclusion des ventes."
+ },
+ "engineering-manager": {
+  "t": "Engineering Manager",
+  "d": "Encadrer une équipe d'ingénieurs et faire le lien entre exigences techniques et enjeux d'organisation."
+ },
+ "erp-crm": {
+  "t": "Développeur ERP/CRM",
+  "d": "Paramétrer et développer les solutions de gestion qui structurent l'activité des entreprises."
+ },
+ "flutter": {
+  "t": "Flutter",
+  "d": "Créer des applications mobiles pour Android et iOS à partir d'une seule base de code."
+ },
+ "formateur-informatique": {
+  "t": "Formateur en Informatique",
+  "d": "Transmettre des compétences numériques avec pédagogie, des fondamentaux aux usages avancés."
+ },
+ "game-designer": {
+  "t": "Game Designer",
+  "d": "Concevoir les règles, la progression et l'expérience qui rendent un jeu captivant."
+ },
+ "game-developer": {
+  "t": "Développeur de Jeux Vidéo",
+  "d": "Programmer la logique et les mécaniques qui donnent vie à un jeu vidéo."
+ },
+ "git-github": {
+  "t": "Git & GitHub",
+  "d": "Le contrôle de version, socle indispensable de tous les métiers de la tech."
+ },
+ "go": {
+  "t": "Go (Golang)",
+  "d": "Un langage simple et performant, très présent dans les services cloud et l'outillage DevOps."
+ },
+ "graphiste": {
+  "t": "Graphiste / Infographiste",
+  "d": "Créer les visuels et supports qui donnent à une marque son identité et sa force de communication."
+ },
+ "graphql": {
+  "t": "GraphQL",
+  "d": "Un langage de requête flexible pour des API qui livrent exactement les données demandées."
+ },
+ "growth-hacker": {
+  "t": "Growth Hacker",
+  "d": "Expérimenter vite et mesurer avec rigueur pour accélérer la croissance d'un produit."
+ },
+ "informatique-industrielle": {
+  "t": "Ingénieur en Informatique Industrielle",
+  "d": "Automatiser, superviser et optimiser les processus industriels grâce à l'informatique."
+ },
+ "integrateur-systemes": {
+  "t": "Intégrateur Systèmes",
+  "d": "Assembler des systèmes et logiciels hétérogènes et les faire fonctionner ensemble de façon cohérente."
+ },
+ "iot-embarque": {
+  "t": "Ingénieur IoT / Systèmes Embarqués",
+  "d": "Concevoir des objets connectés et des systèmes électroniques intelligents, à la frontière du matériel et du logiciel."
+ },
+ "java": {
+  "t": "Java",
+  "d": "Un langage orienté objet éprouvé, pilier des systèmes d'entreprise."
+ },
+ "javascript": {
+  "t": "JavaScript",
+  "d": "Le langage du web, aussi bien côté client que côté serveur."
+ },
+ "juriste-it": {
+  "t": "Juriste IT / Droit du Numérique",
+  "d": "Sécuriser juridiquement les projets technologiques et veiller à la conformité numérique, du contrat à la donnée personnelle."
+ },
+ "kotlin-android": {
+  "t": "Kotlin & Android natif",
+  "d": "Développer des applications Android natives et modernes avec Kotlin."
+ },
+ "kubernetes": {
+  "t": "Kubernetes",
+  "d": "Orchestrer des conteneurs à grande échelle, avec résilience et automatisation."
+ },
+ "linux": {
+  "t": "Linux & Ligne de commande",
+  "d": "Administrer un système et maîtriser la ligne de commande, compétence fondatrice de l'informatique professionnelle."
+ },
+ "machine-learning": {
+  "t": "Machine Learning",
+  "d": "Entraîner des modèles capables d'apprendre à partir des données, et en évaluer la fiabilité."
+ },
+ "marketing-digital": {
+  "t": "Marketing Digital",
+  "d": "Développer la présence et l'audience d'une marque en ligne, en conjuguant stratégie, contenus et mesure des résultats."
+ },
+ "mobile": {
+  "t": "Développement Mobile",
+  "d": "Natif ou multiplateforme : concevoir une application mobile, de l'idée à sa publication sur le Play Store."
+ },
+ "mongodb": {
+  "t": "MongoDB & NoSQL",
+  "d": "Des bases de données orientées documents, pensées pour des données souples et évolutives."
+ },
+ "nodejs": {
+  "t": "Node.js",
+  "d": "Exécuter JavaScript côté serveur pour construire des API et des services performants."
+ },
+ "pentester": {
+  "t": "Pentester / Ethical Hacker",
+  "d": "Simuler des attaques réalistes pour révéler les failles de sécurité avant que des attaquants ne les exploitent."
+ },
+ "php": {
+  "t": "PHP",
+  "d": "Un langage serveur très répandu, solidement ancré dans le développement web."
+ },
+ "platform-engineer": {
+  "t": "Platform Engineer",
+  "d": "Construire les plateformes internes qui accélèrent et simplifient le travail des équipes de développement."
+ },
+ "product-manager": {
+  "t": "Product Manager",
+  "d": "Piloter un produit numérique de l'idée à sa mise sur le marché, à la croisée des besoins, de la technique et du business."
+ },
+ "product-owner": {
+  "t": "Product Owner",
+  "d": "Porter la vision produit au sein d'une équipe agile et prioriser le backlog pour maximiser la valeur livrée."
+ },
+ "project-manager": {
+  "t": "Chef de Projet IT",
+  "d": "Planifier, coordonner et livrer des projets informatiques dans le respect des délais, du budget et de la qualité."
+ },
+ "python": {
+  "t": "Python",
+  "d": "Un langage polyvalent et accessible, présent du backend à la data en passant par l'automatisation."
+ },
+ "qa-testeur": {
+  "t": "QA / Testeur Logiciel",
+  "d": "Garantir, par des tests rigoureux, la qualité et la fiabilité d'un logiciel avant sa mise en production."
+ },
+ "quant-developer": {
+  "t": "Quant Developer / Analyste Quantitatif",
+  "d": "Développer les modèles mathématiques et les systèmes informatiques au service de la finance."
+ },
+ "react": {
+  "t": "React",
+  "d": "Une bibliothèque JavaScript incontournable pour construire des interfaces modernes et réactives."
+ },
+ "reseaux": {
+  "t": "Réseaux TCP/IP",
+  "d": "Les fondations de toute infrastructure informatique et de la cybersécurité."
+ },
+ "reseaux-telecoms": {
+  "t": "Ingénieur Réseaux et Télécommunications",
+  "d": "Concevoir et exploiter les infrastructures de télécommunication qui relient les personnes et les systèmes."
+ },
+ "robotique": {
+  "t": "Ingénieur Robotique",
+  "d": "Concevoir et programmer des systèmes robotiques autonomes, de la mécanique à l'intelligence embarquée."
+ },
+ "rssi": {
+  "t": "RSSI / Responsable de la Sécurité des Systèmes d'Information",
+  "d": "Définir la stratégie de cybersécurité d'une organisation et piloter la maîtrise de ses risques."
+ },
+ "salesforce-admin": {
+  "t": "Administrateur Salesforce / CRM",
+  "d": "Paramétrer et faire évoluer une plateforme CRM au service de la performance des équipes commerciales."
+ },
+ "sap-consultant": {
+  "t": "Consultant SAP",
+  "d": "Implémenter et paramétrer les modules SAP qui organisent les processus clés d'une organisation."
+ },
+ "scrum-master": {
+  "t": "Scrum Master",
+  "d": "Faciliter la mise en œuvre des méthodes agiles et aider une équipe produit à progresser, itération après itération."
+ },
+ "solidity": {
+  "t": "Solidity & Smart Contracts",
+  "d": "Programmer des contrats intelligents sur la blockchain Ethereum, avec la rigueur qu'exige leur sécurité."
+ },
+ "solutions-engineer": {
+  "t": "Solutions Engineer / Ingénieur Avant-Vente",
+  "d": "Faire le lien technique entre un produit et les besoins concrets d'un client, de la démonstration à l'intégration."
+ },
+ "sql": {
+  "t": "SQL & Bases de données relationnelles",
+  "d": "Modéliser, interroger et optimiser des données structurées, langage commun de l'analyse et du développement."
+ },
+ "sre": {
+  "t": "Site Reliability Engineer (SRE)",
+  "d": "Garantir la fiabilité, la disponibilité et la performance des systèmes en production, en alliant ingénierie et exploitation."
+ },
+ "support-it": {
+  "t": "Support IT / Helpdesk",
+  "d": "Assister les utilisateurs et maintenir le parc informatique : la première ligne qui garde une organisation opérationnelle."
+ },
+ "swift-ios": {
+  "t": "Swift & iOS natif",
+  "d": "Développer des applications iOS natives avec Swift, dans l'écosystème Apple."
+ },
+ "sysadmin": {
+  "t": "Administrateur Systèmes et Réseaux",
+  "d": "Maintenir, sécuriser et faire évoluer l'infrastructure informatique sur laquelle repose toute une organisation."
+ },
+ "system-design": {
+  "t": "System Design",
+  "d": "Concevoir des systèmes logiciels capables de tenir la charge à grande échelle."
+ },
+ "technical-program-manager": {
+  "t": "Technical Program Manager (TPM)",
+  "d": "Coordonner des programmes techniques complexes qui mobilisent plusieurs équipes, jusqu'à leur aboutissement."
+ },
+ "technical-writer": {
+  "t": "Rédacteur Technique / Technical Writer",
+  "d": "Documenter produits et systèmes avec clarté et précision, pour les rendre accessibles à tous leurs utilisateurs."
+ },
+ "terraform": {
+  "t": "Terraform",
+  "d": "Gérer son infrastructure comme du code, de manière déclarative et reproductible."
+ },
+ "traffic-manager": {
+  "t": "Traffic Manager",
+  "d": "Piloter les campagnes publicitaires payantes et optimiser chaque investissement pour en maximiser le rendement."
+ },
+ "typescript": {
+  "t": "TypeScript",
+  "d": "Le JavaScript typé, pour des applications plus robustes et plus faciles à maintenir."
+ },
+ "ux-researcher": {
+  "t": "UX Researcher",
+  "d": "Comprendre les utilisateurs en profondeur, par l'enquête et l'observation, pour éclairer les décisions produit."
+ },
+ "ux-ui": {
+  "t": "UX/UI Designer",
+  "d": "Concevoir des interfaces utiles, claires et agréables, fondées sur une compréhension fine des utilisateurs."
+ },
+ "ux-writer": {
+  "t": "UX Writer / Spécialiste en Microcopy",
+  "d": "Écrire les textes d'interface qui guident, rassurent et facilitent chaque action de l'utilisateur."
+ },
+ "vue": {
+  "t": "Vue.js",
+  "d": "Un framework JavaScript progressif, apprécié pour sa clarté et sa courbe d'apprentissage douce."
+ },
+ "web-dev": {
+  "t": "Développeur Web",
+  "d": "Du HTML au développement full-stack, un parcours progressif adossé aux ressources accessibles au Togo."
+ },
+ "webmaster": {
+  "t": "Webmaster",
+  "d": "Gérer et maintenir un site web au quotidien, pour qu'il reste fiable, rapide et à jour."
+ }
+}
