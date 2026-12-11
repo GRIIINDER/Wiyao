@@ -41,7 +41,7 @@
   // Titres d'onglet, repérés par leur texte français (la 404 s'affiche à
   // n'importe quelle adresse). Celui d'une roadmap est posé par app.js.
   const TITLES = {
-    "WIYAO - Après le bac, ton guide des études et métiers tech au Togo": "WIYAO - After the Bac, your guide to tech studies and careers in Togo",
+    "WIYAO - Après le bac, tes études et métiers tech au Togo": "WIYAO - After the Bac, your tech studies and careers in Togo",
     "Roadmaps - WIYAO": "Roadmaps - WIYAO",
     "Test d'orientation - WIYAO": "Orientation test - WIYAO",
     "Écoles & universités - WIYAO": "Schools & universities - WIYAO",
