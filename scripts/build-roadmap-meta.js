@@ -11,7 +11,10 @@
  *
  * Ce script lit ROLES et SKILLS de js/data.js (seule source de vérité) et
  * écrit worker/roadmap-meta.json : { id: { t: titre, d: sous-titre } }, en
- * français (les robots ne choisissent pas de langue).
+ * français (les robots ne choisissent pas de langue). Chaque roadmap doit avoir
+ * son image de partage icons/og/roadmaps/<id>.png (node scripts/build-og-images.js
+ * roadmaps) : le script échoue sinon, pour qu'une nouvelle roadmap n'arrive
+ * jamais sans image.
  *
  * Usage :
  *   node scripts/build-roadmap-meta.js           réécrit worker/roadmap-meta.json
@@ -40,6 +43,10 @@ function build() {
     const rm = ctx.__all[id];
     if (typeof rm.title !== "string" || !rm.title.trim()) {
       console.error("Roadmap sans titre : " + id);
+      process.exit(1);
+    }
+    if (!fs.existsSync(path.join(ROOT, "icons", "og", "roadmaps", id + ".png"))) {
+      console.error("Image de partage manquante pour la roadmap " + id + " : node scripts/build-og-images.js roadmaps/" + id);
       process.exit(1);
     }
     meta[id] = { t: rm.title.trim() };

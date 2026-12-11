@@ -13,9 +13,17 @@
  * publiés) : rien d'inventé. Si un titre ou un chiffre change sur le site,
  * modifier PAGES puis relancer le script.
  *
+ * Une image par roadmap en plus (2026-12-11) : icons/og/roadmaps/<id>.png,
+ * avec le titre et le sous-titre de la roadmap lus dans js/data.js. Ce n'est
+ * pas le HTML qui les déclare mais le Worker (worker/index.js), qui réécrit
+ * og:image et twitter:image de roadmap.html?id=… ; scripts/build-roadmap-meta.js
+ * échoue si une roadmap n'a pas son image.
+ *
  * Rendu par Chrome (ou Edge) sans interface, sans dépendance npm :
- *   node scripts/build-og-images.js           toutes les pages
- *   node scripts/build-og-images.js ecoles    une seule (nom du fichier sans .html)
+ *   node scripts/build-og-images.js             toutes les pages et toutes les roadmaps
+ *   node scripts/build-og-images.js ecoles      une seule page (nom du fichier sans .html)
+ *   node scripts/build-og-images.js roadmaps    les 89 roadmaps seulement
+ *   node scripts/build-og-images.js roadmaps/web-dev   une seule roadmap
  * Variable facultative : CHROME_PATH. Les images vont dans icons/og/.
  * Les pages HTML les déclarent dans og:image et twitter:image.
  */
@@ -23,6 +31,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const vm = require("vm");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -49,6 +58,24 @@ const PAGES = [
   { file: "politique-confidentialite", l1: "WIYAO", hl: "Confidentialité", sub: "Aucune collecte de données, sauf les messages que tu nous envoies" },
   { file: "conditions-utilisation", l1: "WIYAO", hl: "Conditions d'utilisation", sub: "Le guide des études et des métiers de la tech au Togo" },
 ];
+
+// Une image par roadmap : titre et sous-titre de js/data.js (ROLES et SKILLS).
+function roadmapPages() {
+  const src = fs.readFileSync(path.join(ROOT, "js", "data.js"), "utf8");
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(src + "\n;this.__all = Object.assign({}, ROLES, SKILLS);", ctx);
+  return Object.keys(ctx.__all).sort().map((id) => {
+    const rm = ctx.__all[id];
+    return {
+      file: "roadmaps/" + id,
+      l1: rm.type === "skill" ? "Roadmap compétence" : "Roadmap métier",
+      hl: rm.title,
+      sub: rm.subtitle || "Ce qu'il faut apprendre, dans l'ordre, avec des ressources et des écoles au Togo",
+      roadmap: true,
+    };
+  });
+}
 
 function findChrome() {
   if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
@@ -99,7 +126,8 @@ body { background: #006a4e; color: #ffffff; font-family: "Urbanist", sans-serif;
     var size = 84;
     function fits() {
       var hl = t.querySelector(".hl");
-      return t.scrollWidth <= 1056 && hl.getBoundingClientRect().right <= 1128 && t.getBoundingClientRect().height <= size * 1.04 * 2 + 30;
+      var main = document.querySelector(".main");
+      return t.scrollWidth <= 1056 && hl.getBoundingClientRect().right <= 1128 && t.getBoundingClientRect().height <= size * 1.04 * 2 + 30 && main.scrollHeight <= main.clientHeight;
     }
     while (!fits() && size > 44) { size -= 2; t.style.fontSize = size + "px"; }
     document.body.setAttribute("data-ready", "1");
@@ -115,16 +143,22 @@ function pngSize(file) {
 
 function main() {
   const only = process.argv[2];
-  const pages = only ? PAGES.filter((p) => p.file === only) : PAGES;
-  if (!pages.length) throw new Error("Page inconnue : " + only);
+  const everything = PAGES.concat(roadmapPages());
+  const pages = !only
+    ? everything
+    : only === "roadmaps"
+      ? everything.filter((p) => p.roadmap)
+      : everything.filter((p) => p.file === only);
+  if (!pages.length) throw new Error("Page ou roadmap inconnue : " + only);
   const chrome = findChrome();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wiyao-og-"));
   fs.mkdirSync(OUT, { recursive: true });
   for (const page of pages) {
-    if (!fs.existsSync(path.join(ROOT, page.file + ".html"))) throw new Error("Page absente du site : " + page.file);
-    const src = path.join(tmp, page.file + ".html");
+    if (!page.roadmap && !fs.existsSync(path.join(ROOT, page.file + ".html"))) throw new Error("Page absente du site : " + page.file);
+    const src = path.join(tmp, page.file.replace("/", "-") + ".html");
     fs.writeFileSync(src, html(page));
     const out = path.join(OUT, page.file + ".png");
+    fs.mkdirSync(path.dirname(out), { recursive: true });
     execFileSync(chrome, [
       "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
       "--allow-file-access-from-files", "--user-data-dir=" + path.join(tmp, "profile"),
@@ -147,4 +181,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { PAGES };
+module.exports = { PAGES, roadmapPages };

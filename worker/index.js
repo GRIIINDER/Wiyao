@@ -5,7 +5,7 @@
  *     via l'API de Resend (portage de api/contact.js, mêmes règles) ;
  *   - « / » : sert index.html (html_handling "none" ne le fait plus) ;
  *   - /roadmap.html?id=… : réécrit les balises de partage (titre, description,
- *     og:*, twitter:*, adresse canonique) pour la roadmap demandée, d'après
+ *     og:*, twitter:*, image de partage, adresse canonique) pour la roadmap demandée, d'après
  *     worker/roadmap-meta.json (généré par scripts/build-roadmap-meta.js). Les
  *     robots de WhatsApp, Facebook, LinkedIn ou Slack ne lisent que le HTML
  *     envoyé, pas ce qu'ajoute app.js.
@@ -205,6 +205,7 @@ async function handleRoadmap(request, env) {
   const meta = ROADMAP_META[id];
   const title = meta.t + " - WIYAO";
   const address = SITE + "roadmap.html?id=" + encodeURIComponent(id);
+  const image = SITE + "icons/og/roadmaps/" + encodeURIComponent(id) + ".png";
 
   const headers = new Headers(request.headers);
   headers.delete("If-None-Match");
@@ -217,6 +218,9 @@ async function handleRoadmap(request, env) {
     .on("title", { element: (el) => el.setInnerContent(title) })
     .on('meta[property="og:title"]', content(title))
     .on('meta[name="twitter:title"]', content(title))
+    .on('meta[property="og:image"]', content(image))
+    .on('meta[name="twitter:image"]', content(image))
+    .on('meta[property="og:image:alt"]', content(meta.t + " : la roadmap étape par étape - WIYAO"))
     .on("head", {
       element: (el) =>
         el.append(
