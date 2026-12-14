@@ -1423,6 +1423,11 @@
       fr: "Un recruteur tech togolais regarde d'abord ce que tu as construit, pas une liste de compétences vagues. Mets en avant 2-3 projets précis plutôt qu'une longue liste de technologies.",
       en: "A Togolese tech recruiter looks first at what you've built, not a vague list of skills. Highlight 2-3 specific projects rather than a long list of technologies.",
     },
+    "stages.guide.s6.title": { fr: "Méfie-toi des offres qui demandent de l'argent.", en: "Beware of offers that ask for money." },
+    "stages.guide.s6.desc": {
+      fr: "Une candidature ne se paie pas : ne verse jamais d'argent pour obtenir un stage ou un emploi. Le CERT.tg, le centre national de réponse aux incidents de cybersécurité, a alerté en février 2025 sur de fausses offres d'emploi diffusées sur WhatsApp, Telegram, Facebook et TikTok, et demande de ne faire aucun transfert d'argent. Vérifie toujours l'offre sur le site de l'employeur. <a href=\"https://cert.tg/wp-content/uploads/2025/02/20250211-CERT-TG_Alerte-danarque_Fausses-offres-de-travail-en-ligne-v1.1.pdf\" target=\"_blank\" rel=\"noopener\">Lire l'alerte du CERT.tg (PDF)</a>",
+      en: "Applying never costs money: never pay to get an internship or a job. CERT.tg, Togo's national cybersecurity incident response centre, warned in February 2025 about fake job offers spread on WhatsApp, Telegram, Facebook and TikTok, and asks people not to transfer any money. Always check the offer on the employer's own website. <a href=\"https://cert.tg/wp-content/uploads/2025/02/20250211-CERT-TG_Alerte-danarque_Fausses-offres-de-travail-en-ligne-v1.1.pdf\" target=\"_blank\" rel=\"noopener\">Read the CERT.tg alert (in French, PDF)</a>",
+    },
 
     "bourses.s1.h2": { fr: "Bourses proposées directement par les écoles", en: "Scholarships offered directly by schools" },
     "bourses.s1.desc": {
