@@ -1226,8 +1226,8 @@ main .page-title-banner + .hero {
   display: inline-block;
   font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--tk-primary);
   margin-bottom: 6px;
 }
@@ -1354,8 +1354,8 @@ a.card:hover {
 .actu-meta-label {
   font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--text-muted);
 }
 
@@ -2008,8 +2008,8 @@ main .school-details summary * {
 .filter-group-label {
   font-size: 0.78rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--tk-text-muted);
   margin: 0 0 8px;
 }
@@ -2167,8 +2167,8 @@ main .school-details summary * {
   text-align: center;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--tk-primary);
 }
 
@@ -2394,8 +2394,8 @@ main .school-details summary * {
   text-align: center;
   font-size: 0.74rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  text-transform: none;
+  letter-spacing: normal;
   line-height: 1.4;
   white-space: normal;
 }
@@ -2495,8 +2495,8 @@ main .school-details summary * {
   font-size: 1rem;
   font-weight: 800;
   color: var(--tk-text);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  text-transform: none;
+  letter-spacing: normal;
   margin: 0 0 6px;
 }
 
@@ -2602,8 +2602,8 @@ main .school-details summary * {
 .eco-subheading {
   font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--tk-text-muted);
   margin: 24px 0 14px;
 }
@@ -2814,8 +2814,8 @@ footer.site-footer {
   font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.4;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .footer-col ul {
@@ -3160,8 +3160,8 @@ html.legal-open {
     color: var(--tk-text-subtle);
     font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: normal;
+    text-transform: none;
   }
   .nav-more-menu {
     position: static;
@@ -3318,8 +3318,8 @@ html.legal-open {
   display: block;
   font-size: 0.78rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--tk-text-subtle);
   margin-bottom: 4px;
 }
@@ -5078,7 +5078,7 @@ main .faq-item summary {
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .quiz-scores {
