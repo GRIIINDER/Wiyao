@@ -5556,7 +5556,7 @@ footer.site-footer :focus-visible {
 .legal-title {
   font-family: var(--font-display);
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .legal-close {
