@@ -4031,11 +4031,11 @@ a.card:hover {
   transform: none;
 }
 
-/* Titres de carte en capitales. Les titres d'actualité, qui sont des phrases, restent en casse normale. */
+/* Titres de carte en casse normale (2026-12-19, à la demande de l'utilisateur ; ils étaient en capitales). */
 .card h3:not(.actu-card-title),
 .eco-item :is(h3, h4) {
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 /* Grands titres de section en casse normale (2026-12-19, à la demande de
