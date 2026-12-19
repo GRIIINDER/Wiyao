@@ -4125,7 +4125,7 @@ main .marquee-list li {
   font-size: clamp(26px, 1rem + 1.6vw, 40px) !important;
   font-weight: 700;
   line-height: 1.1;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
 }
 
