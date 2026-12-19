@@ -4038,13 +4038,15 @@ a.card:hover {
   letter-spacing: 0.02em;
 }
 
-/* Grands titres de section en capitales. Les quatre pages de lecture
-   (mentions légales, confidentialité, conditions, à propos) gardent des
-   titres en casse normale : leurs titres sont longs et numérotés. */
+/* Grands titres de section en casse normale (2026-12-19, à la demande de
+   l'utilisateur : ils étaient en capitales). Un peu plus petits qu'en
+   capitales, la casse normale paraissant plus grande à corps égal. Les
+   quatre pages de lecture (mentions légales, confidentialité, conditions, à
+   propos) ont leurs propres tailles plus bas. */
 main h2:not(.sr-only, .quiz-question-title) {
-  font-size: clamp(30px, 1rem + 3.2vw, 56px) !important;
-  line-height: 1.02;
-  text-transform: uppercase;
+  font-size: clamp(28px, 1rem + 2.2vw, 46px) !important;
+  line-height: 1.1;
+  text-transform: none;
   letter-spacing: -0.01em;
   overflow-wrap: break-word;
   hyphens: auto;
