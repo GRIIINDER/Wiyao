@@ -3859,6 +3859,16 @@ textarea {
   .nav-search-icon {
     height: 44px;
   }
+  /* Lien dans une phrase d'introduction (ex. « Contact » sur la 404) : zone
+     de toucher prolongée sans changer la mise en page. */
+  .hero-guide a:not([target="_blank"]) {
+    position: relative;
+  }
+  .hero-guide a:not([target="_blank"])::after {
+    content: "";
+    position: absolute;
+    inset: -14px -8px;
+  }
   .footer-links-col li,
   .footer-legal-links li {
     display: flex;
