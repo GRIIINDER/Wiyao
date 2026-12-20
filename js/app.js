@@ -2036,7 +2036,7 @@
         index.push(indexEntry(
           { title: sc.name, description: sc.description, category: "École" },
           { title: sc.nameEn || sc.name, description: sc.descriptionEn, category: "School" },
-          { url: "ecoles.html", keywords: flattenSchoolKeywords(sc) }
+          { url: "ecoles.html", keywords: flattenSchoolKeywords(sc), isSchool: true }
         ));
       });
     }
@@ -2119,7 +2119,9 @@
       const relevance = (item) =>
         (item.titleNorm.indexOf(query) !== -1 ? 3 : 0) +
         (item.titleNorm.indexOf(query) === 0 ? 2 : 0) +
-        (item.descNorm.indexOf(query) !== -1 ? 1 : 0);
+        (item.descNorm.indexOf(query) !== -1 ? 1 : 0) +
+        // Une école dont le nom contient le mot passe devant les autres résultats.
+        (item.isSchool && item.titleNorm.indexOf(query) !== -1 ? 3 : 0);
       const matches = index
         .filter((item) => item.searchText.indexOf(query) !== -1)
         .map((item, i) => ({ item, i, score: relevance(item) }))
