@@ -2089,6 +2089,9 @@
     buildGlobalIndex().then((idx) => {
       idx.forEach((item) => {
         item.searchText = normalize(item.title + " " + item.description + " " + (item.keywords || ""));
+        // Pour le classement : titre et description à part du reste des mots-clés.
+        item.titleNorm = normalize(item.title);
+        item.descNorm = normalize(item.description || "");
       });
       index = idx;
       status.textContent = currentLang() === "en"
@@ -2109,7 +2112,19 @@
       }
       if (!index) return;
 
-      const matches = index.filter((item) => item.searchText.indexOf(query) !== -1);
+      // Classement par pertinence : le mot dans le titre compte le plus (et
+      // davantage s'il commence le titre), puis dans la description ; un mot
+      // présent seulement dans les mots-clés ne donne aucun point. À score
+      // égal, l'ordre de l'index est gardé (le tri est stable).
+      const relevance = (item) =>
+        (item.titleNorm.indexOf(query) !== -1 ? 3 : 0) +
+        (item.titleNorm.indexOf(query) === 0 ? 2 : 0) +
+        (item.descNorm.indexOf(query) !== -1 ? 1 : 0);
+      const matches = index
+        .filter((item) => item.searchText.indexOf(query) !== -1)
+        .map((item, i) => ({ item, i, score: relevance(item) }))
+        .sort((a, b) => b.score - a.score || a.i - b.i)
+        .map((m) => m.item);
       const shownCount = Math.min(matches.length, 60);
       status.textContent = !matches.length
         ? (isEn ? "No results. Try a different keyword." : "Aucun résultat. Essaie un autre mot-clé.")
