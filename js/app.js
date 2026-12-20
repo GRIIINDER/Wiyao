@@ -1824,7 +1824,18 @@
       const dc = SCHOOLS[id].datesCles;
       if (!dc) return;
       fields.forEach(([field, fr, en]) => {
-        frenchDates(dc[field]).filter((d) => d >= from).forEach((date) => items.push({ id, date, fr, en, check: !!dc.aVerifier }));
+        // Précision facultative par date (2026-12-20) : `clotureDetail` / `clotureDetailEn`,
+        // listes dans l'ordre des dates du champ (ex. paiement en ligne, puis dépôt du dossier).
+        const detailFr = dc[field + "Detail"] || [];
+        const detailEn = dc[field + "DetailEn"] || [];
+        frenchDates(dc[field]).forEach((date, i) => {
+          if (date < from) return;
+          items.push({
+            id, date, check: !!dc.aVerifier,
+            fr: detailFr[i] ? `${fr} (${detailFr[i]})` : fr,
+            en: detailEn[i] ? `${en} (${detailEn[i]})` : en,
+          });
+        });
       });
     });
     return items.sort((a, b) => a.date - b.date);
