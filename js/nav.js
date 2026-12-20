@@ -462,12 +462,13 @@
 
 // Bouton flottant du test d'orientation - WIYAO
 // Remplace le bouton de l'en-tête : en bas à gauche de l'écran sur toutes les
-// pages, sauf le test lui-même et une roadmap (le test est dans le menu).
+// pages, sauf le test lui-même, une roadmap (le test est dans le menu) et
+// l'accueil (son introduction a déjà le même bouton, en double sinon).
 (function () {
   "use strict";
 
   var page = location.pathname.split("/").pop() || "index.html";
-  if (page === "test-orientation.html" || document.body.classList.contains("page-roadmap")) return;
+  if (page === "test-orientation.html" || page === "index.html" || document.body.classList.contains("page-roadmap")) return;
 
   var link = document.createElement("a");
   link.className = "cta-float";
