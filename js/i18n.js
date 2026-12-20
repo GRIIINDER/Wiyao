@@ -295,7 +295,7 @@
       en: 'What\'s happening in <span class="hero-accent">Togolese tech</span>',
     },
     "actu.hero.subtitle": { fr: "Événements, lancements, startups, financements : les faits marquants de l'écosystème, sourcés et datés. Aucun flux automatique ici : chaque entrée est vérifiée à la main et accompagnée de sa source.", en: "Events, launches, startups, funding: the ecosystem's notable developments, sourced and dated. No automated feed here: every entry is verified by hand and accompanied by its source." },
-    "actu.hero.guide": { fr: "Dernière mise à jour : 10 novembre 2026.", en: "Last updated: November 10, 2026." },
+    "actu.hero.guide": { fr: "Dernière mise à jour : 19 décembre 2026.", en: "Last updated: December 19, 2026." },
     "actu.hero.propose": { fr: "Une actualité ou un événement tech togolais manque à l'appel ? <a href=\"proposer.html\">Propose-le</a> : nous le vérifions avant de l'ajouter.", en: "Is a Togolese tech event or news item missing? <a href=\"proposer.html\">Suggest it</a>: we verify it before adding it." },
     "actu.meta.date": { fr: "Date", en: "Date" },
     "actu.meta.category": { fr: "Catégorie", en: "Category" },
