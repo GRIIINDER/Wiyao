@@ -6084,6 +6084,95 @@ html:lang(en) a[target="_blank"]:not(.btn-primary, .btn-send)::after {
   }
 }
 
+/* ── Accueil sombre (2026-12-28, à la demande de l'utilisateur, d'après
+   weloveyafestival.com) : introduction et parcours en vert nuit, rayons en
+   éventail derrière l'introduction, bandeau défilant jaune. Seulement
+   l'accueil (classe page-home sur le body) ; les 4 couleurs du drapeau
+   restent les seules utilisées, casse normale et coins droits inchangés. */
+.page-home {
+  background: var(--w-ink);
+  --rubrique: var(--w-ink);
+  --rubrique-ink: #ffffff;
+  --rubrique-line: rgba(255, 255, 255, 0.5);
+}
+
+.page-home main > .hero {
+  position: relative;
+}
+
+.page-home main > .hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(100vw - var(--scrollbar, 0px));
+  margin-left: calc(-50vw + var(--scrollbar, 0px) / 2);
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% 115%, rgba(0, 106, 78, 0.6) 0deg 7deg, transparent 7deg 14deg);
+  -webkit-mask-image: radial-gradient(ellipse 85% 95% at 50% 100%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 85% 95% at 50% 100%, #000 0%, transparent 78%);
+}
+
+.page-home main > .hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page-home .marquee {
+  background: var(--w-yellow);
+  color: var(--w-ink);
+  --focus: var(--w-ink);
+}
+
+.page-home main .marquee-list li {
+  color: var(--w-ink);
+}
+
+.page-home .marquee-pause {
+  border-color: var(--w-ink);
+  background: var(--w-ink);
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #ffffff;
+}
+
+.page-home .marquee-pause:hover {
+  background: var(--w-green);
+}
+
+.page-home main > #parcours {
+  --band: var(--w-ink);
+  --tk-text: #ffffff;
+  --tk-text-reading: #ffffff;
+  --tk-text-muted: #ffffff;
+  --tk-text-subtle: #ffffff;
+  --tk-primary: var(--w-yellow);
+  --tk-border: rgba(255, 255, 255, 0.5);
+  --focus: var(--w-yellow);
+  color: #ffffff;
+}
+
+.page-home #parcours :is(h2, h3, p) {
+  color: #ffffff;
+}
+
+.page-home #parcours :is(p, .journey-step) a {
+  color: var(--w-yellow);
+}
+
+.page-home #parcours .journey-step-number {
+  border-color: #ffffff;
+}
+
+.page-home #parcours .journey-step:not(:last-child)::after {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.page-home footer.site-footer {
+  border-top: 4px solid var(--w-yellow);
+}
+
 @media print {
   :root {
     --tk-canvas: #ffffff;
