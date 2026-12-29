@@ -6339,7 +6339,12 @@ main .badge > span {
      pages (demande de l'utilisateur, même jour), avec les filtres, sommaires
      et le haut d'une roadmap qui les accompagnent. Les :not(#_) ne servent
      qu'à l'emporter sur les règles de centrage, dont certaines suivent. */
-  main :is(h1, h2, .category-desc, .quiz-question-title, .progress-label):not(#_, #_ #_),
+  main :is(h1, h2, .category-desc, .quiz-question-title, .progress-label):not(#_, #_ #_) {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+
   main #roadmap-detail > .roadmap-header > .badge {
     margin-left: 0;
     margin-right: 6px;
