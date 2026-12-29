@@ -5729,33 +5729,27 @@ footer.site-footer :focus-visible {
   }
 }
 
-/* ── En-tête (2026-12-29, à la demande de l'utilisateur, d'après l'en-tête
-   « Tracko » vu sur Dribbble) : panneau blanc accroché en haut de l'écran,
-   coins du bas arrondis, logo à gauche, menus au centre, boutons en pilule
-   à droite, le test en bouton plein. Couleurs, logo et police de WIYAO.
-   Autour du panneau : la couleur de la rubrique en haut de page, puis la
-   page elle-même dès qu'elle défile. Mêmes hauteurs (70 / 66 px). */
+/* ── En-tête (2026-12-29, à la demande de l'utilisateur, d'après
+   « Education Website Header », vu sur Dribbble) : barre blanche toute
+   simple dans la continuité de l'introduction, logo à gauche, menus au
+   centre, bouton en pilule à ombre dure. Un filet apparaît quand la page
+   défile. Mêmes hauteurs (70 / 66 px). */
 header.site-header {
   border-bottom: 0;
-  background: var(--rubrique, var(--w-green));
-  pointer-events: none;
-  transition: background-color 0.2s ease;
+  background: #ffffff;
 }
 
 header.site-header.is-scrolled {
-  background: transparent;
+  background: #ffffff;
+  box-shadow: 0 2px 0 var(--w-ink);
 }
 
 .site-header-top,
 header.site-header.is-scrolled .site-header-top,
 header.site-header.is-menu-open .site-header-top {
-  width: calc(100% - 32px);
-  margin: 0 auto;
-  border: 2px solid var(--w-ink);
-  border-top: 0;
-  border-radius: 0 0 22px 22px;
+  border: 0;
+  border-radius: 0;
   background: #ffffff;
-  pointer-events: auto;
 }
 
 .brand-mark {
@@ -5846,7 +5840,12 @@ header.site-header :focus-visible {
     font-size: 15px;
     font-weight: 700;
     white-space: nowrap;
-    transition: background-color 0.15s ease, opacity 0.2s ease, visibility 0.2s;
+    box-shadow: 3px 3px 0 var(--w-ink);
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .header-cta:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--w-ink);
   }
   .header-cta:hover {
     background: var(--w-yellow-pale);
@@ -5894,13 +5893,7 @@ header.site-header :focus-visible {
   .site-header-top,
   header.site-header.is-scrolled .site-header-top,
   header.site-header.is-menu-open .site-header-top {
-    /* Collé aux bords de l'écran (à la demande de l'utilisateur) : rien ne
-       défile plus de chaque côté du panneau. */
-    width: 100%;
     padding: 10px 16px;
-    border-left: 0;
-    border-right: 0;
-    border-radius: 0 0 18px 18px;
   }
   nav.site-nav {
     left: 8px;
@@ -5913,10 +5906,6 @@ header.site-header :focus-visible {
   margin-left: 0;
 }
 
-/* Introduction : de l'air entre le chapeau et la ligne qui le suit. */
-:is(main, .faq-layout) > .hero > p:first-child + .hero-guide {
-  margin-top: 24px;
-}
 
 ::selection {
   background: var(--w-green);
@@ -5940,11 +5929,6 @@ header.site-header :focus-visible {
   text-align: center;
 }
 
-/* L'ancienne règle « l'introduction remonte sous l'en-tête » (8 px) ne
-   vaut plus : la bande orange a sa propre marge. */
-main > .page-title-banner + .hero {
-  padding-top: 96px;
-}
 
 /* L'introduction occupe tout le premier écran, son
    contenu centré dans la hauteur ; le bandeau défilant qui la suit reste
@@ -6030,6 +6014,217 @@ main > .roadmap-category > h2 ~ .domain-filters {
   justify-content: center;
 }
 
+/* ── Introduction en deux colonnes (2026-12-29, à la demande de
+   l'utilisateur, d'après « Education Website Header ») : fond blanc, grand
+   titre à gauche, dessin fait pour WIYAO à droite (icons/hero/, couleur de
+   la rubrique dans la forme), étiquettes qui mènent aux sections. */
+:is(main, .faq-layout) > .hero,
+#roadmap-detail > :is(.breadcrumb, .roadmap-header) {
+  --rubrique: #ffffff;
+  --rubrique-ink: var(--w-ink);
+  --rubrique-line: rgba(11, 58, 44, 0.4);
+}
+
+:is(main, .faq-layout) > .hero {
+  max-width: none;
+  padding: 40px 0 48px;
+  text-align: left;
+}
+
+.hero-text {
+  width: 100%;
+}
+
+:is(main, .faq-layout) > .hero > .hero-text > h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 10vw, 44px) !important;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--w-ink);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.hero-text > h1 .hero-accent {
+  font-size: inherit !important;
+  color: var(--w-green);
+}
+
+:is(main, .faq-layout) > .hero > .hero-text > p {
+  max-width: 58ch;
+  margin: 14px 0 0;
+  text-align: left;
+}
+
+:is(main, .faq-layout) > .hero > .hero-text > p:not(.hero-guide, .error-code) {
+  margin-top: 20px;
+  font-size: 18px !important;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+:is(main, .faq-layout) > .hero > .hero-text > p.error-code {
+  margin: 0 0 8px;
+  font-size: 48px !important;
+  line-height: 1;
+}
+
+:is(main, .faq-layout) > .hero > .hero-text > .hero-legal-meta {
+  margin: 16px 0 0;
+  text-align: left;
+}
+
+:is(main, .faq-layout) > .hero > .hero-text :is(.hero-reassure, .error-actions) {
+  justify-content: flex-start;
+}
+
+.hero-text :is(.btn-primary, .btn) {
+  border-radius: 100px;
+}
+
+.hero-art {
+  position: relative;
+  width: 100%;
+  margin-top: 32px;
+}
+
+.hero-art > img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(240px, 42vh, 340px);
+  margin: 0 auto;
+}
+
+.hero-tags,
+.hero-stats {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#roadmap-detail > .roadmap-header .progress-bar {
+  background: var(--w-green-soft);
+}
+
+@media (min-width: 900px) {
+  :is(main, .faq-layout) > .hero:has(> .hero-art) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  :is(main, .faq-layout) > .hero > .hero-text > h1 {
+    font-size: clamp(44px, 5vw, 64px) !important;
+  }
+
+  .hero-art {
+    margin-top: 0;
+  }
+
+  .hero-art > img {
+    height: clamp(380px, 68vh, 560px);
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1080px) {
+  .hero-art > img {
+    margin: 0 auto 0 0;
+  }
+
+  .hero-tags {
+    display: grid;
+    justify-items: end;
+    gap: 8px;
+    position: absolute;
+    top: 4%;
+    right: 0;
+  }
+
+  .hero-tags a {
+    display: block;
+    padding: 9px 18px;
+    border: 2px solid var(--w-ink);
+    border-radius: 100px;
+    background: #ffffff;
+    color: var(--w-ink) !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease;
+  }
+
+  .hero-tags li:first-child a,
+  .hero-tags a:hover {
+    background: var(--w-yellow);
+  }
+
+  .hero-tags li:first-child a:hover {
+    background: var(--w-yellow-pale);
+  }
+
+  .hero-stats {
+    display: grid;
+    gap: 6px;
+    position: absolute;
+    right: 0;
+    bottom: 2%;
+    padding: 16px 20px;
+    border: 2px solid var(--w-ink);
+    border-radius: 4px 18px 18px 18px;
+    background: #ffffff;
+    box-shadow: 4px 4px 0 var(--w-ink);
+    transform: rotate(-3deg);
+  }
+
+  .hero-stats li {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .hero-stats strong {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+}
+
+@media (min-width: 900px) {
+  /* Page d'une roadmap : même dessin, à droite de son en-tête. */
+  #roadmap-detail > .roadmap-header {
+    padding-right: 46%;
+    text-align: left;
+    background: #ffffff url("../icons/hero/parcours.svg") right center / auto min(68vh, 520px) no-repeat;
+  }
+}
+
+@media (max-width: 640px) {
+  :is(main, .faq-layout) > .hero:has(> .hero-text) {
+    padding: 28px 0 40px;
+  }
+}
+
+@media print {
+  .hero-art {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  #roadmap-detail > .roadmap-header :is(h1, .subtitle, .progress-bar, .badges, .roadmap-actions, .roadmap-toolbar) {
+    margin-left: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
 /* Titre du test dans un <summary> en flex : sans min-width: 0, un mot
    long (« L'INFORMATIQUE, ») ne peut pas passer à la ligne à 320 px. */
 .primer-summary > h2 {
@@ -6074,8 +6269,7 @@ main > .hero-legal ~ .about-section {
 }
 
 @media (max-width: 640px) {
-  :is(main, .faq-layout) > .hero,
-  main > .page-title-banner + .hero {
+  :is(main, .faq-layout) > .hero {
     padding: 64px 0 72px;
   }
   :is(main, .faq-layout) > .hero p:first-of-type,

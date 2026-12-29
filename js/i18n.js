@@ -687,6 +687,8 @@
     "legal.tab.terms": { fr: "Conditions d'utilisation", en: "Terms of use" },
     "legal.tab.about": { fr: "À propos", en: "About" },
     "hero.reassure.account": { fr: "Sans compte", en: "No account" },
+    "hero.stat.roadmaps": { fr: "roadmaps", en: "roadmaps" },
+    "hero.stat.ecoles": { fr: "écoles comparées", en: "schools compared" },
     "hero.reassure.questions": { fr: "15 questions", en: "15 questions" },
     "ecoles.list.h2": { fr: "Liste des écoles", en: "List of schools" },
     "ecoles.filter.domaine": { fr: "Domaine", en: "Field" },

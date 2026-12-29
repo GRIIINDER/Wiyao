@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Après le bac : calendrier des dates clés - WIYAO">
 <meta name="twitter:description" content="Après le bac, les dates clés pour candidater dans une école togolaise d'informatique : résultats, inscriptions, concours et rentrée, école par école.">
 <meta name="twitter:image" content="https://wiyao.app/icons/og/calendrier.png">
-<link rel="stylesheet" href="css/style.css?v=284">
+<link rel="stylesheet" href="css/style.css?v=285">
 <script src="js/lang-boot.js?v=1"></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#006a4e">
@@ -91,12 +91,18 @@
 </header>
 
 <main id="main-content">
-  <section class="page-title-banner">
-    <h1 data-i18n-key="calendrier.hero.title">Ne rate pas ta <span class="hero-accent">date limite</span></h1>
-  </section>
-
   <section class="hero">
-    <p data-i18n-key="calendrier.hero.subtitle">Le calendrier type d'une candidature au Togo, suivi des dates connues établissement par établissement. Une inscription manquée coûte souvent une année entière : avant tout engagement, vérifie chaque date directement auprès de l'école.</p>
+    <div class="hero-text">
+      <h1 data-i18n-key="calendrier.hero.title">Ne rate pas ta <span class="hero-accent">date limite</span></h1>
+      <p data-i18n-key="calendrier.hero.subtitle">Le calendrier type d'une candidature au Togo, suivi des dates connues établissement par établissement. Une inscription manquée coûte souvent une année entière : avant tout engagement, vérifie chaque date directement auprès de l'école.</p>
+    </div>
+    <div class="hero-art">
+      <img src="icons/hero/opportunites.svg" width="560" height="620" alt="">
+      <ul class="hero-tags">
+        <li><a href="#calendrier-type" data-i18n-key="calendrier.section1.title">Le calendrier type</a></li>
+        <li><a href="#dates-ecoles" data-i18n-key="calendrier.section2.title">Dates par école</a></li>
+      </ul>
+    </div>
   </section>
 
   <div class="marquee" data-marquee>
@@ -123,7 +129,7 @@
     </div>
   </section>
 
-  <section class="roadmap-category">
+  <section class="roadmap-category" id="dates-ecoles">
     <h2 data-i18n-key="calendrier.section2.title">Dates par école</h2>
     <p class="category-desc" data-i18n-key="calendrier.section2.desc">D'abord ce qui reste possible aujourd'hui, puis les écoles avec une date à venir, celles à campagne fixe, celles en admission continue et celles sans date publiée.</p>
     <div id="school-dates-list"></div>
@@ -183,12 +189,12 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=209"></script>
+<script src="js/i18n.js?v=210"></script>
 <script src="js/data.js?v=90"></script>
 <script src="js/app.js?v=89"></script>
-<script src="js/nav.js?v=30"></script>
+<script src="js/nav.js?v=31"></script>
 <script src="js/assistant.js?v=6"></script>
 <script src="js/vendor/gsap.min.js?v=3150"></script>
-<script src="js/anim.js?v=9"></script>
+<script src="js/anim.js?v=10"></script>
 </body>
 </html>

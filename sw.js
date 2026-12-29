@@ -1,6 +1,10 @@
-const CACHE_NAME = "wiyao-v520";
+const CACHE_NAME = "wiyao-v521";
 
 const PRECACHE_URLS = [
+  "icons/hero/parcours.svg",
+  "icons/hero/opportunites.svg",
+  "icons/hero/communaute.svg",
+  "icons/hero/contact.svg",
   "index.html",
   "roadmaps.html",
   "recherche.html",

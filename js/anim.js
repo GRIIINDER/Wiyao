@@ -152,10 +152,15 @@
       // 2. Introduction de la page (ce qui est à l'écran au chargement).
       var hero = main.querySelector(".hero");
       var introRoot = hero && isShown(hero) ? hero : Array.prototype.find.call(main.children, isShown);
+      // Introduction en deux colonnes : les éléments du texte, puis le dessin.
+      var introItems = introRoot ? Array.prototype.slice.call(introRoot.children) : [];
+      if (introItems[0] && introItems[0].classList.contains("hero-text")) {
+        introItems = Array.prototype.slice.call(introItems[0].children).concat(introItems.slice(1));
+      }
       var intro = introRoot
-        ? filter(introRoot.children, function (el) {
+        ? filter(introItems, function (el) {
             return isShown(el) && el.getBoundingClientRect().top < window.innerHeight;
-          }).slice(0, 6)
+          }).slice(0, 7)
         : [];
       function inIntro(el) {
         return intro.some(function (i) { return i === el || i.contains(el); });

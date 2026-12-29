@@ -292,7 +292,10 @@
     Array.prototype.forEach.call(main.querySelectorAll(":scope > .hero, :scope > .about-section"), function (part) {
       box.appendChild(document.importNode(part, true));
     });
-    Array.prototype.forEach.call(box.querySelectorAll("script, h1"), function (el) { el.remove(); });
+    Array.prototype.forEach.call(box.querySelectorAll("script, h1, .hero-art"), function (el) { el.remove(); });
+    Array.prototype.forEach.call(box.querySelectorAll(".hero-text"), function (el) {
+      el.replaceWith.apply(el, Array.prototype.slice.call(el.childNodes));
+    });
     Array.prototype.forEach.call(box.querySelectorAll("[id]"), function (el) { el.removeAttribute("id"); });
     Array.prototype.forEach.call(box.querySelectorAll("h2"), function (h2) {
       var h3 = document.createElement("h3");

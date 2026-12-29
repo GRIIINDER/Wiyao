@@ -6,7 +6,7 @@
 <title>Page introuvable - WIYAO</title>
 <meta name="description" content="Cette page n'existe pas ou plus. Retourne à l'accueil ou cherche ce que tu voulais trouver sur WIYAO.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/style.css?v=284">
+<link rel="stylesheet" href="css/style.css?v=285">
 <script src="js/lang-boot.js?v=1"></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#006a4e">
@@ -77,18 +77,26 @@
 </header>
 
 <main id="main-content">
-  <section class="page-title-banner">
-    <p class="error-code" aria-hidden="true">404</p>
-    <h1 data-i18n-key="error404.title">Page introuvable</h1>
-  </section>
-
   <section class="hero error-hero">
-    <p data-i18n-key="error404.subtitle">Cette page n'existe pas ou n'existe plus, à moins que son adresse ne comporte une faute de frappe.</p>
-    <div class="error-actions">
-      <a class="btn-primary btn-back" href="index.html" data-i18n-key="error404.cta.home">Retour à l'accueil</a>
-      <a class="btn-primary error-btn-secondary" href="recherche.html" data-i18n-key="error404.cta.search">Rechercher sur WIYAO</a>
+    <div class="hero-text">
+      <p class="error-code" aria-hidden="true">404</p>
+      <h1 data-i18n-key="error404.title">Page introuvable</h1>
+      <p data-i18n-key="error404.subtitle">Cette page n'existe pas ou n'existe plus, à moins que son adresse ne comporte une faute de frappe.</p>
+      <div class="error-actions">
+        <a class="btn-primary btn-back" href="index.html" data-i18n-key="error404.cta.home">Retour à l'accueil</a>
+        <a class="btn-primary error-btn-secondary" href="recherche.html" data-i18n-key="error404.cta.search">Rechercher sur WIYAO</a>
+      </div>
+      <p class="hero-guide" data-i18n-key="error404.note">Si tu penses qu'un lien est rompu, signale-le-nous depuis la page <a href="contact.html">Contact</a>.</p>
     </div>
-    <p class="hero-guide" data-i18n-key="error404.note">Si tu penses qu'un lien est rompu, signale-le-nous depuis la page <a href="contact.html">Contact</a>.</p>
+    <div class="hero-art">
+      <img src="icons/hero/contact.svg" width="560" height="620" alt="">
+      <ul class="hero-tags">
+        <li><a href="roadmaps.html" data-i18n-key="marquee.roadmaps">Roadmaps</a></li>
+        <li><a href="ecoles.html" data-i18n-key="marquee.ecoles">Écoles</a></li>
+        <li><a href="calendrier.html" data-i18n-key="marquee.calendrier">Calendrier</a></li>
+        <li><a href="bourses-financement.html" data-i18n-key="marquee.bourses">Bourses</a></li>
+      </ul>
+    </div>
   </section>
 
   <div class="marquee" data-marquee>
@@ -155,10 +163,10 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=209"></script>
-<script src="js/nav.js?v=30"></script>
+<script src="js/i18n.js?v=210"></script>
+<script src="js/nav.js?v=31"></script>
 <script src="js/assistant.js?v=6"></script>
 <script src="js/vendor/gsap.min.js?v=3150"></script>
-<script src="js/anim.js?v=9"></script>
+<script src="js/anim.js?v=10"></script>
 </body>
 </html>
