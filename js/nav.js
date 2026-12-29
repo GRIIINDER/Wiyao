@@ -545,6 +545,9 @@
 
   var pending = false;
   var lastY = window.scrollY;
+  // Pendant l'arrivée de la page, le bandeau bouge encore (animation, contenu
+  // d'une roadmap ajouté par app.js) : contrôle répété, avec une marge.
+  var settling = true;
 
   function overlaps(a, b) {
     return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
@@ -552,10 +555,16 @@
 
   function update() {
     pending = false;
+    // La page se construit encore : la bulle, masquée à sa création
+    // (assistant.js), attend de savoir où est le bandeau.
+    if (document.readyState === "loading") return;
     var pauses = [];
     Array.prototype.forEach.call(document.querySelectorAll(".marquee-pause"), function (pause) {
       // Bouton masqué (« réduire les animations », impression) : ignoré.
-      if (pause.getClientRects().length) pauses.push(pause.getBoundingClientRect());
+      if (!pause.getClientRects().length) return;
+      var r = pause.getBoundingClientRect();
+      var m = settling ? 60 : 0;
+      pauses.push({ left: r.left, right: r.right, top: r.top - m, bottom: r.bottom + m });
     });
     Array.prototype.forEach.call(document.querySelectorAll(".wiyao-assistant-toggle, .back-to-top"), function (el) {
       // Assistant ouvert : sa bulle sert à le refermer, elle reste.
@@ -602,10 +611,16 @@
   window.addEventListener("resize", schedule);
   document.addEventListener("click", schedule, true);
   document.addEventListener("DOMContentLoaded", schedule);
+  // Avant, un seul contrôle 1,5 s après le chargement : sur une roadmap, la
+  // bulle couvrait le bouton pause pendant ce temps (2026-12-29).
+  var watch = window.setInterval(schedule, 100);
   window.addEventListener("load", function () {
     schedule();
-    // Après l'arrivée animée de l'introduction et du bandeau (anim.js).
-    window.setTimeout(schedule, 1500);
+    window.setTimeout(function () {
+      window.clearInterval(watch);
+      settling = false;
+      schedule();
+    }, 2500);
   });
   document.addEventListener("wiyao:langchange", schedule);
 })();
