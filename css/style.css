@@ -5729,6 +5729,177 @@ footer.site-footer :focus-visible {
   }
 }
 
+/* ── En-tête (2026-12-29, à la demande de l'utilisateur, d'après l'en-tête
+   « Tracko » vu sur Dribbble) : panneau blanc accroché en haut de l'écran,
+   coins du bas arrondis, logo à gauche, menus au centre, boutons en pilule
+   à droite, le test en bouton plein. Couleurs, logo et police de WIYAO.
+   Autour du panneau : la couleur de la rubrique en haut de page, puis la
+   page elle-même dès qu'elle défile. Mêmes hauteurs (70 / 66 px). */
+header.site-header {
+  border-bottom: 0;
+  background: var(--rubrique, var(--w-green));
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+}
+
+header.site-header.is-scrolled {
+  background: transparent;
+}
+
+.site-header-top,
+header.site-header.is-scrolled .site-header-top,
+header.site-header.is-menu-open .site-header-top {
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  border: 2px solid var(--w-ink);
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+  background: #ffffff;
+  pointer-events: auto;
+}
+
+.brand-mark {
+  color: var(--w-green);
+}
+
+.nav-more-toggle,
+.nav-more-toggle:hover,
+.nav-more-toggle.active {
+  color: var(--w-ink);
+  font-weight: 600;
+}
+
+.nav-more-menu {
+  border-radius: 14px;
+}
+
+.nav-more-menu a,
+.nav-more-menu a.active {
+  border-radius: 0;
+}
+
+.nav-more-menu a:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.nav-more-menu a:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+@media (min-width: 1080px) {
+  .nav-more-menu {
+    top: calc(100% + 24px);
+  }
+}
+
+.lang-switch {
+  border-color: var(--w-ink);
+  border-radius: 100px;
+}
+
+.lang-btn,
+.lang-btn:hover {
+  color: var(--w-ink);
+  border-radius: 100px;
+}
+
+.lang-btn.active {
+  color: #ffffff;
+  background: var(--w-ink);
+}
+
+.nav-search-icon,
+.nav-search-icon:hover,
+.nav-search-icon.active {
+  color: var(--w-ink);
+  border-radius: 50%;
+}
+
+.nav-search-icon:hover,
+.nav-search-icon.active {
+  background: var(--w-yellow-pale);
+}
+
+.nav-burger {
+  border-radius: 50%;
+  background: var(--w-yellow);
+  box-shadow: none;
+}
+
+header.site-header :focus-visible {
+  outline-color: var(--w-ink);
+}
+
+/* Le bouton du test revient dans la barre sur ordinateur (le bouton flottant
+   n'y sert plus), sauf sur la page du test lui-même. */
+@media (min-width: 1080px) {
+  .header-cta {
+    display: inline-flex !important;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px;
+    border: 2px solid var(--w-ink);
+    border-radius: 100px;
+    background: var(--w-yellow);
+    color: var(--w-ink);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, opacity 0.2s ease, visibility 0.2s;
+  }
+  .header-cta:hover {
+    background: var(--w-yellow-pale);
+    color: var(--w-ink);
+  }
+  .header-cta-label {
+    padding: 0;
+  }
+  .header-cta-arrow,
+  .cta-float {
+    display: none;
+  }
+  body:has(#quiz-section) .header-cta {
+    display: none !important;
+  }
+}
+
+/* Fenêtre à peine plus large que le seuil : tout tient sur une ligne. */
+@media (min-width: 1080px) and (max-width: 1199px) {
+  .site-header-top,
+  header.site-header.is-scrolled .site-header-top {
+    gap: 8px;
+    padding-left: 20px;
+    padding-right: 16px;
+  }
+  .nav-more-toggle {
+    padding-left: 8px;
+    padding-right: 8px;
+    white-space: nowrap;
+  }
+  .header-cta {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1079px) {
+  nav.site-nav {
+    top: calc(100% + 8px);
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-header-top,
+  header.site-header.is-scrolled .site-header-top,
+  header.site-header.is-menu-open .site-header-top {
+    width: calc(100% - 16px);
+    padding: 10px 12px;
+    border-radius: 0 0 18px 18px;
+  }
+}
+
 /* Étiquettes d'une carte alignées sur l'icône et le titre. */
 .card-badges > .badge {
   margin-left: 0;
