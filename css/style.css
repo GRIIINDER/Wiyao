@@ -5460,17 +5460,22 @@ main .dates-ref-note {
    liens en haut, très grand « WIYAO » en bas, devant lequel passent des
    collines dessinées pour WIYAO (aplats de vert transparent, formes à nous).
    Ni logo ni réseaux sociaux (WIYAO n'en a pas). Le mot et les collines sont
-   décoratifs : pseudo-éléments, texte de remplacement vide. */
+   décoratifs : pseudo-éléments, texte de remplacement vide.
+   Le même jour, à la demande de l'utilisateur, accordé au nouvel en-tête :
+   fond blanc uni, mot du même vert que le logo avec une ombre dure vert nuit
+   (comme le bouton du test), bosses jaunes de la forme des dessins
+   d'introduction à la place des collines, titres et liens écrits comme les
+   menus, liens légaux en pilules, bords alignés sur ceux de l'en-tête. */
 footer.site-footer {
   --tk-text: var(--w-ink);
   --tk-text-muted: var(--w-ink);
   --tk-text-subtle: #2c5847;
   --tk-primary: #006a4e;
-  --wm: min(27vw, 400px);
+  --wm: min(27vw, 368px);
   position: relative;
   isolation: isolate;
   border-top: 2px solid var(--w-ink);
-  background: linear-gradient(180deg, #ffffff 0%, #ffffff 30%, var(--w-yellow-pale) 100%);
+  background: #ffffff;
   color: var(--w-ink);
   padding-bottom: calc(var(--wm) * 0.84);
 }
@@ -5486,8 +5491,8 @@ footer.site-footer::after {
 footer.site-footer::after {
   content: "WIYAO" / "";
   bottom: calc(var(--wm) * 0.06);
-  z-index: -2;
-  color: #ffffff;
+  z-index: -1;
+  color: var(--w-green);
   font-family: var(--font-display);
   font-size: var(--wm);
   font-weight: 800;
@@ -5495,20 +5500,20 @@ footer.site-footer::after {
   line-height: 0.8;
   text-align: center;
   white-space: nowrap;
-  /* Relief : tranche verte de 12 crans fins vers la droite, comme les ombres
+  /* Relief : tranche vert nuit de 12 crans fins vers la droite, comme les ombres
      dures du site. L'angle est posé par js/anim.js au défilement. */
   --d: calc(var(--wm) * 0.0034);
   text-shadow:
-    calc(var(--d) * 1) calc(var(--d) * 1) 0 var(--w-green),
-    calc(var(--d) * 2) calc(var(--d) * 2) 0 var(--w-green),
-    calc(var(--d) * 3) calc(var(--d) * 3) 0 var(--w-green),
-    calc(var(--d) * 4) calc(var(--d) * 4) 0 var(--w-green),
-    calc(var(--d) * 5) calc(var(--d) * 5) 0 var(--w-green),
-    calc(var(--d) * 6) calc(var(--d) * 6) 0 var(--w-green),
-    calc(var(--d) * 7) calc(var(--d) * 7) 0 var(--w-green),
-    calc(var(--d) * 8) calc(var(--d) * 8) 0 var(--w-green),
-    calc(var(--d) * 9) calc(var(--d) * 9) 0 var(--w-green),
-    calc(var(--d) * 10) calc(var(--d) * 10) 0 var(--w-green),
+    calc(var(--d) * 1) calc(var(--d) * 1) 0 var(--w-ink),
+    calc(var(--d) * 2) calc(var(--d) * 2) 0 var(--w-ink),
+    calc(var(--d) * 3) calc(var(--d) * 3) 0 var(--w-ink),
+    calc(var(--d) * 4) calc(var(--d) * 4) 0 var(--w-ink),
+    calc(var(--d) * 5) calc(var(--d) * 5) 0 var(--w-ink),
+    calc(var(--d) * 6) calc(var(--d) * 6) 0 var(--w-ink),
+    calc(var(--d) * 7) calc(var(--d) * 7) 0 var(--w-ink),
+    calc(var(--d) * 8) calc(var(--d) * 8) 0 var(--w-ink),
+    calc(var(--d) * 9) calc(var(--d) * 9) 0 var(--w-ink),
+    calc(var(--d) * 10) calc(var(--d) * 10) 0 var(--w-ink),
     calc(var(--d) * 11) calc(var(--d) * 11) 0 var(--w-ink),
     calc(var(--d) * 12) calc(var(--d) * 12) 0 var(--w-ink);
   transform: perspective(900px) rotateX(var(--wm-tilt, 0deg));
@@ -5518,17 +5523,33 @@ footer.site-footer::after {
 footer.site-footer::before {
   content: "" / "";
   bottom: 0;
-  z-index: -1;
-  height: calc(var(--wm) * 0.5);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V170L140 90l120 70 150-120 130 110 120-60 150 100 130-90 260 90V300Z' fill='%23006a4e' fill-opacity='.14'/%3E%3Cpath d='M0 300V230l110-60 130 50 160-90 140 100 150-70 130 60 140-80 240 100V300Z' fill='%23006a4e' fill-opacity='.22'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  z-index: -2;
+  height: calc(var(--wm) * 0.62);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cg fill='%23fff4c2'%3E%3Ccircle cx='100' cy='125' r='120'/%3E%3Ccircle cx='300' cy='125' r='120'/%3E%3C/g%3E%3Cg fill='%23ffce00'%3E%3Ccircle cx='0' cy='170' r='122'/%3E%3Ccircle cx='200' cy='170' r='122'/%3E%3Ccircle cx='400' cy='170' r='122'/%3E%3C/g%3E%3Cpath d='M0 150h400v50H0z' fill='%23ffce00'/%3E%3C/svg%3E")
+    center top / auto calc(var(--wm) * 0.62) repeat-x,
+    linear-gradient(var(--w-yellow), var(--w-yellow)) center bottom / 100% calc(100% - var(--wm) * 0.6) no-repeat;
 }
 
 footer.site-footer {
   --focus: var(--w-ink);
 }
 
-/* Téléphone : mot plus grand, et de la place dessous pour que les boutons
-   flottants (test, haut de page, assistant) ne le cachent pas. */
+/* Tablette et téléphone : de la place sous le mot pour que les boutons
+   flottants (test, haut de page, assistant) ne le cachent pas ; mot plus
+   grand sur téléphone. */
+@media (min-width: 641px) and (max-width: 1079px) {
+  footer.site-footer {
+    padding-bottom: calc(var(--wm) * 0.84 + 84px);
+  }
+  footer.site-footer::after {
+    bottom: 84px;
+  }
+  footer.site-footer::before {
+    height: calc(var(--wm) * 0.62 + 84px);
+  }
+}
+
 @media (max-width: 640px) {
   footer.site-footer {
     --wm: 31vw;
@@ -5538,7 +5559,7 @@ footer.site-footer {
     bottom: 72px;
   }
   footer.site-footer::before {
-    height: calc(var(--wm) * 0.5 + 72px);
+    height: calc(var(--wm) * 0.62 + 72px);
   }
 }
 
@@ -5554,10 +5575,10 @@ footer.site-footer {
 }
 
 .footer-col h2 {
-  color: #2c5847;
-  font-family: var(--font-text);
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--w-ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
   letter-spacing: normal;
   text-transform: none;
 }
@@ -5573,19 +5594,47 @@ footer.site-footer {
 
 .footer-links-col a {
   color: var(--w-ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.footer-legal-links a,
 .footer-copy {
   color: #2c5847;
   font-weight: 400;
 }
 
-.footer-links-col a.active,
-.footer-legal-links a.active {
+.footer-links-col a.active {
   background-position: left bottom;
   background-size: 100% 1px;
+}
+
+/* Liens légaux en pilules, comme le choix de langue de l'en-tête et les
+   étiquettes des introductions. */
+.footer-legal-links {
+  gap: 8px;
+}
+
+.footer-legal-links a,
+.footer-legal-links a:hover,
+.footer-legal-links a:focus-visible,
+.footer-legal-links a.active {
+  display: block;
+  padding: 8px 16px;
+  border: 2px solid var(--w-ink);
+  border-radius: 100px;
+  background: #ffffff;
+  color: var(--w-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background-color 0.15s ease;
+}
+
+.footer-legal-links a:hover {
+  background: var(--w-yellow-pale);
+}
+
+.footer-legal-links a.active {
+  background: var(--w-yellow);
 }
 
 /* Copyright et liens légaux sur une même ligne (à la demande de
