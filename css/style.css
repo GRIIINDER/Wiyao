@@ -6335,12 +6335,26 @@ main .badge > span {
     object-fit: contain;
   }
 
-  #parcours > h2,
-  #parcours > .category-desc,
-  main > #parcours > .category-desc + .category-desc {
+  /* Titres et textes d'introduction des sections, à gauche sur toutes les
+     pages (demande de l'utilisateur, même jour), avec les filtres, sommaires
+     et le haut d'une roadmap qui les accompagnent. Les :not(#_) ne servent
+     qu'à l'emporter sur les règles de centrage, dont certaines suivent. */
+  main :is(h1, h2, .category-desc, .quiz-question-title, .progress-label):not(#_, #_ #_),
+  main #roadmap-detail > .roadmap-header > .badge {
+    margin-left: 0;
+    margin-right: 6px;
+  }
+
+  main #roadmap-detail :is(.roadmap-header, .subtitle, .roadmap-share, .roadmap-share p) {
     margin-left: 0;
     margin-right: 0;
     text-align: left;
+  }
+
+  main > .roadmap-category > h2 ~ .domain-filters,
+  main .eco-jump-nav,
+  main #roadmap-detail > .roadmap-header :is(.badges, .roadmap-actions, .roadmap-toolbar) {
+    justify-content: flex-start;
   }
 
   .footer-inner {
