@@ -5894,9 +5894,17 @@ header.site-header :focus-visible {
   .site-header-top,
   header.site-header.is-scrolled .site-header-top,
   header.site-header.is-menu-open .site-header-top {
-    width: calc(100% - 16px);
-    padding: 10px 12px;
+    /* Collé aux bords de l'écran (à la demande de l'utilisateur) : rien ne
+       défile plus de chaque côté du panneau. */
+    width: 100%;
+    padding: 10px 16px;
+    border-left: 0;
+    border-right: 0;
     border-radius: 0 0 18px 18px;
+  }
+  nav.site-nav {
+    left: 8px;
+    right: 8px;
   }
 }
 
