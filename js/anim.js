@@ -4,7 +4,10 @@
 // - au défilement : titres, cartes, listes, frises, colonnes du pied de page
 //   entrent à l'écran (chacun à sa façon), les barres de progression se
 //   remplissent, les numéros du parcours apparaissent ;
-// - la signature WIYAO du pied de page se dévoile au rythme du défilement ;
+// - en 3D (2026-12-29, à la demande de l'utilisateur) : tout ce qui entre à
+//   l'écran arrive en perspective, les cartes cliquables s'inclinent sous la
+//   souris, l'introduction a de la profondeur, et le grand WIYAO du pied de
+//   page se redresse au rythme du défilement ;
 // - aux interactions : menus déroulants, panneau du menu « hamburger »,
 //   accordéons (FAQ, fiches écoles), filtres, « Voir les N autres », questions
 //   et résultats du test, résultats de recherche, cases cochées d'une roadmap,
@@ -18,7 +21,8 @@
   if (!window.gsap || !("IntersectionObserver" in window)) return;
   var gsap = window.gsap;
   var EASE = "power3.out";
-  var CLEAR = "opacity,transform,transition";
+  var PERSPECTIVE = 900;
+  var CLEAR = "opacity,transform,transformOrigin,transition";
 
   // Éléments révélés au défilement. Le test d'orientation et la recherche
   // (contenus reconstruits à chaque réponse ou saisie) ont leur propre
@@ -70,20 +74,38 @@
     });
   }
 
-  // Chaque famille d'éléments entre à sa façon.
+  // Chaque famille d'éléments entre à sa façon, en perspective : les cartes
+  // se relèvent depuis leur bord bas, les lignes pivotent comme une page, les
+  // titres basculent. Le bord qui sert de charnière reste en place et l'autre
+  // part vers le fond, jamais vers l'avant : rien ne déborde de l'écran.
+  // Un bloc plus haut que la moitié de l'écran ne pivote pas (trop de texte
+  // en mouvement), il monte seulement.
   function fromVars(el) {
-    if (el.matches("h2, .domain-group-title, .filter-group, .eco-jump-nav")) return { opacity: 0, x: -28 };
-    if (el.matches(".timeline-item, .dates-row, .faq-item, .footer-legal-links li")) return { opacity: 0, x: -18 };
-    if (el.matches(".card, .eco-item, .journey-step, .domain-primer-item, .contact-card")) {
-      return { opacity: 0, y: 40, scale: 0.96 };
+    if (el.offsetHeight > window.innerHeight * 0.6) return { opacity: 0, y: 26 };
+    if (el.matches("h2, .domain-group-title, .filter-group, .eco-jump-nav")) {
+      return { opacity: 0, y: 24, rotationX: 60, transformOrigin: "50% 100%" };
     }
-    return { opacity: 0, y: 26 };
+    if (el.matches(".timeline-item, .dates-row, .faq-item, .footer-legal-links li")) {
+      return { opacity: 0, rotationY: 32, transformOrigin: "0% 50%" };
+    }
+    if (el.matches(".card, .eco-item, .journey-step, .domain-primer-item, .contact-card")) {
+      return { opacity: 0, y: 50, z: -80, rotationX: 48, transformOrigin: "50% 100%" };
+    }
+    return { opacity: 0, y: 26, rotationX: 30, transformOrigin: "50% 100%" };
+  }
+
+  // État final commun à toutes les arrivées.
+  function flat(extra) {
+    var vars = { opacity: 1, x: 0, y: 0, z: 0, scale: 1, rotationX: 0, rotationY: 0, ease: EASE, clearProps: CLEAR, overwrite: "auto" };
+    for (var k in extra) vars[k] = extra[k];
+    return vars;
   }
 
   function cascade(targets, from, extra) {
     if (!targets.length) return null;
-    var vars = { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.5, ease: EASE, stagger: 0.05, clearProps: CLEAR, overwrite: "auto" };
+    var vars = flat({ duration: 0.5, stagger: 0.05 });
     for (var k in extra) vars[k] = extra[k];
+    from.transformPerspective = PERSPECTIVE;
     return gsap.fromTo(targets, from, vars);
   }
 
@@ -138,7 +160,7 @@
       function inIntro(el) {
         return intro.some(function (i) { return i === el || i.contains(el); });
       }
-      if (!late) cascade(intro, { opacity: 0, y: 22 }, { duration: 0.8, stagger: 0.09, delay: 0.15 });
+      if (!late) cascade(intro, { opacity: 0, y: 30, z: -60, rotationX: 45, transformOrigin: "50% 100%" }, { duration: 0.8, stagger: 0.09, delay: 0.15 });
 
       // 3. Révélations au défilement.
       var units = outermost(filter(document.querySelectorAll(UNITS), function (el) {
@@ -149,27 +171,24 @@
       }));
       var pending = new Set(units);
       units.forEach(function (el) {
-        var from = fromVars(el);
-        from.transition = "none";
-        gsap.set(el, from);
+        // Seulement masqué en attendant : la perspective n'est posée qu'à
+        // l'arrivée (sinon, une couche graphique par élément de la page).
+        gsap.set(el, { opacity: 0, transition: "none" });
       });
 
       function reveal(batch, delay) {
         batch.forEach(function (el) { pending.delete(el); });
-        gsap.to(batch, {
-          opacity: 1, x: 0, y: 0, scale: 1,
-          duration: 0.75,
-          ease: EASE,
-          delay: delay,
-          stagger: { amount: Math.min(0.5, 0.08 * (batch.length - 1)) },
-          clearProps: CLEAR,
-          overwrite: "auto",
+        var step = batch.length > 1 ? Math.min(0.08, 0.5 / (batch.length - 1)) : 0;
+        var froms = batch.map(fromVars); // mesures d'abord, écritures ensuite
+        batch.forEach(function (el, i) {
+          froms[i].transformPerspective = PERSPECTIVE;
+          gsap.fromTo(el, froms[i], flat({ duration: 0.85, delay: delay + i * step }));
         });
         // Numéros du parcours de l'accueil : petit rebond après la carte.
         batch.forEach(function (el, i) {
           var num = el.querySelector(".journey-step-number");
           if (num) {
-            gsap.from(num, { scale: 0.3, opacity: 0, duration: 0.6, ease: "back.out(2.2)", delay: delay + 0.2 + i * 0.08, clearProps: "opacity,transform" });
+            gsap.from(num, { rotationY: -180, scale: 0.5, opacity: 0, transformPerspective: 400, duration: 0.8, ease: "back.out(1.6)", delay: delay + 0.2 + i * step, clearProps: "opacity,transform" });
           }
         });
       }
@@ -190,7 +209,7 @@
           io.unobserve(el);
         });
         gsap.killTweensOf(batch);
-        gsap.set(batch, { opacity: 1, x: 0, y: 0, scale: 1, clearProps: CLEAR });
+        gsap.set(batch, { clearProps: CLEAR });
       }
       function showReached() {
         var vh = window.innerHeight;
@@ -301,7 +320,7 @@
         var mo = new MutationObserver(function () {
           var open = group.classList.contains("is-open");
           if (open && !wasOpen && wide.matches) {
-            cascade(group.querySelectorAll(".nav-more-menu a"), { x: -8 }, { duration: 0.22, stagger: 0.03 });
+            cascade(group.querySelectorAll(".nav-more-menu a"), { rotationX: -50, transformOrigin: "50% 0%" }, { duration: 0.26, stagger: 0.03 });
           }
           wasOpen = open;
         });
@@ -318,7 +337,7 @@
           var open = header.classList.contains("is-menu-open");
           if (open && !menuWasOpen && !wide.matches) {
             gsap.fromTo(nav, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, ease: EASE, clearProps: "opacity,transform" });
-            cascade(nav.querySelectorAll(".nav-more"), { opacity: 0, y: 14 }, { duration: 0.4, stagger: 0.06, delay: 0.05 });
+            cascade(nav.querySelectorAll(".nav-more"), { opacity: 0, rotationX: -40, transformOrigin: "50% 0%" }, { duration: 0.4, stagger: 0.06, delay: 0.05 });
           }
           menuWasOpen = open;
         });
@@ -330,7 +349,7 @@
       listen(document, "toggle", function (event) {
         var d = event.target;
         if (!d || d.tagName !== "DETAILS" || !d.open || d.classList.contains("primer-fold")) return;
-        cascade(filter(d.children, function (k) { return k.tagName !== "SUMMARY"; }), { opacity: 0, y: -10 }, { duration: 0.4 });
+        cascade(filter(d.children, function (k) { return k.tagName !== "SUMMARY"; }), { opacity: 0, rotationX: -35, transformOrigin: "50% 0%" }, { duration: 0.4 });
       }, true);
 
       // Clics : cases d'une roadmap, langue, filtres, « Voir les N autres ».
@@ -352,7 +371,7 @@
             var cards = filter(scope.querySelectorAll(expanding ? ".card-extra" : ".card, .eco-item"), function (c) {
               return isShown(c) && inView(c) && !pending.has(c);
             }).slice(0, 24);
-            cascade(cards, { opacity: 0, y: 18, scale: 0.97 }, { duration: 0.45, stagger: 0.03 });
+            cascade(cards, { opacity: 0, y: 18, rotationX: 35, transformOrigin: "50% 100%" }, { duration: 0.45, stagger: 0.03 });
           });
         });
       });
@@ -365,7 +384,7 @@
           var items = filter(container.querySelectorAll(selector), function (el) {
             return isShown(el) && inView(el);
           }).slice(0, 16);
-          cascade(outermost(items), { opacity: 0, y: 16 }, { duration: 0.45, stagger: 0.05 });
+          cascade(outermost(items), { opacity: 0, y: 16, rotationX: 40, transformOrigin: "50% 100%" }, { duration: 0.45, stagger: 0.05 });
           each(container.querySelectorAll(".progress-fill"), function (f) {
             if (isShown(f)) gsap.from(f, { scaleX: 0, transformOrigin: "0% 50%", duration: 1, ease: EASE, delay: 0.25, clearProps: "transform" });
           });
@@ -383,6 +402,85 @@
       if (quizResults) animateRebuilt(quizResults, ":scope > *");
       var searchResults = document.getElementById("global-search-results");
       if (searchResults) animateRebuilt(searchResults, ".search-result")();
+
+      // 5. Profondeur sous la souris (jamais au doigt).
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        // Cartes cliquables : elles s'inclinent vers le curseur, et
+        // s'enfoncent à l'appui. Les cartes non cliquables ne bougent pas.
+        var tilted = null;
+        var untilt = function () {
+          if (!tilted) return;
+          var card = tilted;
+          tilted = null;
+          gsap.to(card, { rotationX: 0, rotationY: 0, z: 0, scale: 1, duration: 0.45, ease: EASE, overwrite: true, clearProps: "transform,zIndex,position,transition" });
+        };
+        listen(document, "pointermove", function (e) {
+          var card = e.target.closest && e.target.closest("main a.card");
+          if (card !== tilted) untilt();
+          if (!card || pending.has(card)) return;
+          if (!tilted) {
+            if (gsap.isTweening(card) && card.style.opacity) return; // encore en train d'arriver
+            tilted = card;
+            gsap.killTweensOf(card);
+            gsap.set(card, { position: "relative", zIndex: 2, transition: "background-color 0.2s ease", transformPerspective: PERSPECTIVE });
+          }
+          var r = card.getBoundingClientRect();
+          gsap.to(card, {
+            rotationY: ((e.clientX - r.left) / r.width - 0.5) * 14,
+            rotationX: (0.5 - (e.clientY - r.top) / r.height) * 12,
+            z: 24,
+            duration: 0.35, ease: "power2.out", overwrite: true,
+          });
+        }, { passive: true });
+        listen(document.documentElement, "pointerleave", untilt);
+        listen(window, "scroll", untilt, { passive: true });
+        listen(document, "pointerdown", function () {
+          if (tilted) gsap.to(tilted, { scale: 0.97, duration: 0.08, overwrite: false });
+        });
+        listen(document, "pointerup", function () {
+          if (tilted) gsap.to(tilted, { scale: 1, duration: 0.2, overwrite: false });
+        });
+
+        // Introduction : ses éléments glissent à des vitesses différentes,
+        // comme des plans plus ou moins proches. Le champ de la recherche,
+        // où l'on écrit, reste fixe.
+        if (hero && !hero.matches(".hero-compact")) {
+          var planes = intro.filter(function (el) { return hero.contains(el); });
+          listen(hero, "pointermove", function (e) {
+            if (planes.some(function (el) { return el.style.opacity; })) return; // arrivée en cours
+            var dx = e.clientX / window.innerWidth - 0.5;
+            var dy = e.clientY / window.innerHeight - 0.5;
+            planes.forEach(function (el, i) {
+              var depth = 8 + i * 7;
+              gsap.to(el, { x: dx * depth, y: dy * depth, duration: 0.6, ease: "power2.out", overwrite: "auto" });
+            });
+          }, { passive: true });
+          listen(hero, "pointerleave", function () {
+            gsap.to(planes, { x: 0, y: 0, duration: 0.6, ease: EASE, overwrite: "auto", clearProps: "transform" });
+          });
+        }
+      }
+
+      // 6. Grand WIYAO du pied de page : couché au départ, il se redresse au
+      // rythme du défilement (angle lu par le CSS, --wm-tilt).
+      if (footer) {
+        var wordFrame = 0;
+        var standUp = function () {
+          wordFrame = 0;
+          var hidden = footer.getBoundingClientRect().bottom - window.innerHeight;
+          var t = Math.min(1, Math.max(0, hidden / (window.innerHeight * 0.45)));
+          footer.style.setProperty("--wm-tilt", (t * 75).toFixed(1) + "deg");
+        };
+        listen(window, "scroll", function () {
+          if (!wordFrame) wordFrame = window.requestAnimationFrame(standUp);
+        }, { passive: true });
+        listen(window, "resize", standUp);
+        standUp();
+        cleanups.push(function () {
+          if (wordFrame) window.cancelAnimationFrame(wordFrame);
+          footer.style.removeProperty("--wm-tilt");
+        });
+      }
 
       // Impression (ex. roadmap en PDF) : tout s'affiche, même ce qui
       // n'est pas encore passé à l'écran.
