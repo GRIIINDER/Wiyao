@@ -6084,23 +6084,52 @@ html:lang(en) a[target="_blank"]:not(.btn-primary, .btn-send)::after {
   }
 }
 
-/* ── Accueil sombre (2026-12-28, à la demande de l'utilisateur, d'après
-   weloveyafestival.com) : introduction et parcours en vert nuit, rayons en
-   éventail derrière l'introduction, bandeau défilant jaune. Seulement
-   l'accueil (classe page-home sur le body) ; les 4 couleurs du drapeau
-   restent les seules utilisées, casse normale et coins droits inchangés. */
-.page-home {
+/* ── Thème sombre WIYAO (2026-12-28, à la demande de l'utilisateur, d'après
+   weloveyafestival.com ; d'abord l'accueil, puis les 19 autres pages) :
+   fond vert nuit, texte blanc et liens jaunes ; introductions avec rayons en
+   éventail teintés de la couleur de la rubrique ; bandeau défilant jaune ;
+   section mise en avant dans la couleur de la rubrique ; cartes et blocs
+   blancs inchangés. Les 4 couleurs du drapeau restent les seules utilisées,
+   casse normale et coins droits aussi. */
+body {
   background: var(--w-ink);
-  --rubrique: var(--w-ink);
-  --rubrique-ink: #ffffff;
-  --rubrique-line: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  --tk-text: #ffffff;
+  --tk-text-reading: #ffffff;
+  --tk-text-muted: #ffffff;
+  --tk-text-subtle: #ffffff;
+  --tk-primary: var(--w-yellow);
+  --tk-border: rgba(255, 255, 255, 0.5);
+  --focus: var(--w-yellow);
+  --ray: rgba(0, 106, 78, 0.6);
 }
 
-.page-home main > .hero {
+body.rubrique-opportunites {
+  --ray: rgba(255, 206, 0, 0.22);
+}
+
+body.rubrique-communaute {
+  --ray: rgba(210, 16, 52, 0.5);
+}
+
+body.rubrique-contact {
+  --ray: rgba(255, 255, 255, 0.12);
+}
+
+body :is(main, .faq-layout) > .hero {
+  --band: var(--w-ink);
+  --tk-text: #ffffff;
+  --tk-text-reading: #ffffff;
+  --tk-text-muted: #ffffff;
+  --tk-text-subtle: #ffffff;
+  --tk-primary: #ffffff;
+  --tk-border: rgba(255, 255, 255, 0.5);
+  --focus: #ffffff;
+  color: #ffffff;
   position: relative;
 }
 
-.page-home main > .hero::before {
+body :is(main, .faq-layout) > .hero::before {
   content: "";
   position: absolute;
   z-index: 0;
@@ -6110,39 +6139,36 @@ html:lang(en) a[target="_blank"]:not(.btn-primary, .btn-send)::after {
   width: calc(100vw - var(--scrollbar, 0px));
   margin-left: calc(-50vw + var(--scrollbar, 0px) / 2);
   pointer-events: none;
-  background: repeating-conic-gradient(from 0deg at 50% 115%, rgba(0, 106, 78, 0.6) 0deg 7deg, transparent 7deg 14deg);
+  background: repeating-conic-gradient(from 0deg at 50% 115%, var(--ray) 0deg 7deg, transparent 7deg 14deg);
   -webkit-mask-image: radial-gradient(ellipse 85% 95% at 50% 100%, #000 0%, transparent 78%);
   mask-image: radial-gradient(ellipse 85% 95% at 50% 100%, #000 0%, transparent 78%);
 }
 
-.page-home main > .hero > * {
+body :is(main, .faq-layout) > .hero > * {
   position: relative;
   z-index: 1;
 }
 
-.page-home .marquee {
-  background: var(--w-yellow);
-  color: var(--w-ink);
-  --focus: var(--w-ink);
-}
-
-.page-home main .marquee-list li {
-  color: var(--w-ink);
-}
-
-.page-home .marquee-pause {
-  border-color: var(--w-ink);
-  background: var(--w-ink);
-  color: #ffffff;
-  box-shadow: 3px 3px 0 #ffffff;
-}
-
-.page-home .marquee-pause:hover {
-  background: var(--w-green);
-}
-
-.page-home main > #parcours {
+body main > :is(.roadmap-category, .eco-section, .related-section, .contact-section, .about-section):nth-of-type(n),
+body #roadmap-detail > .related-section:nth-of-type(n) {
   --band: var(--w-ink);
+}
+
+/* Blocs clairs posés sur le fond sombre : texte vert nuit (le texte hérite
+   sinon du blanc du body). */
+body :is(.card, .eco-item, .faq-item, .contact-card, .search-result, .quiz-card, .togo-notice, .item, .dates-row, .domain-primer-item, .primer-fold, .section, .legal-dialog, .wiyao-assistant, .quiz-disclaimer, .journey-step:not(#parcours .journey-step)) {
+  --tk-text: var(--w-ink);
+  --tk-text-reading: var(--w-ink);
+  --tk-text-muted: #2c5847;
+  --tk-text-subtle: #3d6655;
+  --tk-primary: var(--w-green);
+  --tk-border: rgba(11, 58, 44, 0.28);
+  --focus: var(--w-ink);
+  color: var(--w-ink);
+}
+
+/* Éléments sans fond propre : ils restent clairs sur le vert nuit. */
+body .timeline-item {
   --tk-text: #ffffff;
   --tk-text-reading: #ffffff;
   --tk-text-muted: #ffffff;
@@ -6153,23 +6179,54 @@ html:lang(en) a[target="_blank"]:not(.btn-primary, .btn-send)::after {
   color: #ffffff;
 }
 
-.page-home #parcours :is(h2, h3, p) {
+body #quiz-progress-label,
+body .quiz-question-title,
+body .quiz-score-label,
+body .quiz-score-value,
+body .timeline-content h3,
+body #timeline-general .timeline-content h3 {
   color: #ffffff;
 }
 
-.page-home #parcours :is(p, .journey-step) a {
-  color: var(--w-yellow);
-}
-
-.page-home #parcours .journey-step-number {
+body .faq-badge {
+  color: #ffffff;
   border-color: #ffffff;
 }
 
-.page-home #parcours .journey-step:not(:last-child)::after {
+body :is(main, .faq-layout) > .hero a:not(.btn-primary, .btn) {
+  color: #ffffff;
+}
+
+body .marquee {
+  background: var(--w-yellow);
+  color: var(--w-ink);
+  --focus: var(--w-ink);
+}
+
+body main .marquee-list li {
+  color: var(--w-ink);
+}
+
+body .marquee-pause {
+  border-color: var(--w-ink);
+  background: var(--w-ink);
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #ffffff;
+}
+
+body .marquee-pause:hover {
+  background: var(--w-green);
+}
+
+body #parcours .journey-step-number {
+  border-color: #ffffff;
+}
+
+body #parcours .journey-step:not(:last-child)::after {
   background: rgba(255, 255, 255, 0.5);
 }
 
-.page-home footer.site-footer {
+body footer.site-footer {
   border-top: 4px solid var(--w-yellow);
 }
 
