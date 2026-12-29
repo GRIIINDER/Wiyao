@@ -5699,9 +5699,44 @@ footer.site-footer :focus-visible {
 }
 
 .wiyao-assistant-toggle.is-yielding,
-.back-to-top.is-yielding {
+.back-to-top.is-yielding,
+.cta-float.is-yielding {
   opacity: 0;
   visibility: hidden;
+}
+
+/* Téléphone (2026-12-29, à la demande de l'utilisateur) : le bouton du test
+   s'efface tant qu'il recouvrirait le bandeau défilant, se réduit à sa
+   pastille quand on descend (classe is-compact, nav.js) et retrouve son
+   libellé quand on remonte ou qu'il a le focus. Le libellé reste lu par les
+   lecteurs d'écran. */
+@media (max-width: 639px) {
+  .cta-float {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease, visibility 0.2s;
+  }
+  .cta-float-label {
+    max-width: 240px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 0.25s ease, padding 0.25s ease;
+  }
+  .cta-float-arrow {
+    margin-left: 0;
+  }
+  .cta-float.is-compact:not(:focus-visible) .cta-float-label {
+    max-width: 0;
+    padding: 0 0 0 8px;
+  }
+}
+
+/* Étiquettes d'une carte alignées sur l'icône et le titre. */
+.card-badges > .badge {
+  margin-left: 0;
+}
+
+/* Introduction : de l'air entre le chapeau et la ligne qui le suit. */
+:is(main, .faq-layout) > .hero > p:first-child + .hero-guide {
+  margin-top: 24px;
 }
 
 ::selection {

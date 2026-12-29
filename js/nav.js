@@ -541,6 +541,7 @@
   "use strict";
 
   var pending = false;
+  var lastY = window.scrollY;
 
   function overlaps(a, b) {
     return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
@@ -560,6 +561,24 @@
       var covers = !open && pauses.some(function (rect) { return overlaps(box, rect); });
       el.classList.toggle("is-yielding", covers);
     });
+    // Bouton du test, sur téléphone seulement : il s'efface sur le bandeau
+    // défilant, se réduit à sa flèche quand on descend et se déplie quand on
+    // remonte (2026-12-29).
+    var cta = document.querySelector(".cta-float");
+    if (cta) {
+      var phone = window.matchMedia("(max-width: 639px)").matches;
+      var ctaBox = cta.getBoundingClientRect();
+      var onMarquee = phone && Array.prototype.some.call(document.querySelectorAll(".marquee"), function (m) {
+        return m.getClientRects().length && overlaps(ctaBox, m.getBoundingClientRect());
+      });
+      cta.classList.toggle("is-yielding", onMarquee);
+      var y = window.scrollY;
+      // Quelques pixels de marge : un doigt qui tremble ne fait pas clignoter.
+      if (!phone || y < 300) cta.classList.remove("is-compact");
+      else if (y > lastY + 12) cta.classList.add("is-compact");
+      else if (y < lastY - 12) cta.classList.remove("is-compact");
+      if (Math.abs(y - lastY) > 12) lastY = y;
+    }
   }
 
   function schedule() {
