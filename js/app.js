@@ -1062,7 +1062,7 @@
       link.href = siteHref;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.innerHTML = i18nLabel("ecoles.card.site", "Voir le site officiel →", "See official site →");
+      link.innerHTML = i18nLabel("ecoles.card.site", "Voir le site officiel", "See official site");
       body.appendChild(link);
     }
 
@@ -1954,7 +1954,7 @@
       row.innerHTML = `
         <h3>${escapeHtml(tField(school, "name"))}</h3>
         ${bodyHtml}
-        ${siteHref ? `<a class="school-link" href="${escapeHtml(siteHref)}" target="_blank" rel="noopener noreferrer">${isEn ? "See official site →" : "Voir le site officiel →"}</a>` : ""}
+        ${siteHref ? `<a class="school-link" href="${escapeHtml(siteHref)}" target="_blank" rel="noopener noreferrer">${isEn ? "See official site" : "Voir le site officiel"}</a>` : ""}
       `;
       container.appendChild(row);
     });

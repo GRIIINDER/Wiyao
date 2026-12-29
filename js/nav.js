@@ -577,8 +577,10 @@
       cta.classList.toggle("is-yielding", onMarquee);
       var y = window.scrollY;
       // Quelques pixels de marge : un doigt qui tremble ne fait pas clignoter.
-      if (!phone || y < 300) cta.classList.remove("is-compact");
-      else if (y > lastY + 12) cta.classList.add("is-compact");
+      // En haut de page aussi, il reste réduit : déplié, il couvrait le dessin
+      // de l'introduction.
+      if (!phone) cta.classList.remove("is-compact");
+      else if (y < 300 || y > lastY + 12) cta.classList.add("is-compact");
       else if (y < lastY - 12) cta.classList.remove("is-compact");
       if (Math.abs(y - lastY) > 12) lastY = y;
     }

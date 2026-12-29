@@ -6225,6 +6225,32 @@ main > .roadmap-category > h2 ~ .domain-filters {
   }
 }
 
+/* Étiquettes d'une même rangée : même taille, avec ou sans texte traduit. */
+main .badge > span {
+  font-size: inherit !important;
+}
+
+/* Écoles, sur téléphone : chaque groupe de filtres sur une ligne qui défile
+   du doigt (les 3 groupes prenaient tout un écran). La ligne va jusqu'au
+   bord : une étiquette coupée montre qu'il y a une suite. */
+@media (max-width: 640px) {
+  #liste .filter-group > .domain-filters {
+    flex-wrap: nowrap;
+    margin-inline: -24px;
+    padding: 4px 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+  #liste .filter-group > .domain-filters::-webkit-scrollbar {
+    display: none;
+  }
+  #liste .filter-group .domain-chip {
+    flex: none;
+  }
+}
+
 /* Titre du test dans un <summary> en flex : sans min-width: 0, un mot
    long (« L'INFORMATIQUE, ») ne peut pas passer à la ligne à 320 px. */
 .primer-summary > h2 {
