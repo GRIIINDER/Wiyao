@@ -6671,6 +6671,114 @@ main :is(p, li, dd, td) a:not([class]):hover {
   background: var(--w-yellow-pale);
 }
 
+/* Écoles en admission continue : une par ligne, 44 px à toucher. */
+main .dates-rolling-title {
+  margin: 0 0 4px;
+  color: var(--w-ink);
+}
+
+.dates-rolling {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  column-gap: 32px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.dates-rolling li {
+  margin: 0;
+  border-bottom: 1px solid var(--w-ink);
+}
+
+.dates-rolling a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  line-height: 1.35;
+}
+
+/* Fiches repliées (2026-12-30, à la demande de l'utilisateur) : nom de
+   l'école et prochaine date visibles, le reste au toucher. */
+.dates-row:has(> .dates-details) {
+  padding: 0;
+}
+
+/* Bouton de l'introduction vers « Encore possible aujourd'hui ». */
+.hero-text > .btn[href="#maintenant"] {
+  margin-top: 20px;
+}
+
+.dates-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 18px 32px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dates-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dates-details > summary:hover {
+  background: var(--w-yellow-pale);
+}
+
+.dates-details > summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.dates-details > summary h3 {
+  margin: 0 0 4px;
+}
+
+main .dates-details > summary .dates-status {
+  display: block;
+  color: var(--tk-text-muted);
+  font-family: var(--font-text) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.4;
+}
+
+.dates-details > summary .ico {
+  flex: none;
+  margin: 0;
+  transition: transform 0.2s ease;
+}
+
+.dates-details[open] > summary .ico {
+  transform: rotate(180deg);
+}
+
+.dates-body {
+  padding: 6px 32px 28px;
+}
+
+@media (max-width: 640px) {
+  .dates-details > summary {
+    padding: 14px 18px;
+  }
+
+  .dates-details > summary h3 {
+    font-size: 18px;
+  }
+
+  .dates-body {
+    padding: 4px 18px 22px;
+  }
+
+  /* La date sous son libellé. */
+  .dates-line > strong {
+    display: block;
+  }
+}
+
 /* « Tu pars de zéro ? » d'une roadmap (champ debut, 2026-11-12) : encart
    lisible avant l'étape 1, pas la petite note de l'en-tête. */
 #roadmap-detail .togo-notice.roadmap-start {

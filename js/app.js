@@ -1870,21 +1870,80 @@
     if (!lines.length) {
       lines.push(`<li><span>${isEn ? "No upcoming deadline is published by the schools in the comparison." : "Aucune date à venir n'est publiée par les écoles du comparateur."}</span></li>`);
     }
-    if (continuous.length) {
-      lines.push(`<li><span><strong>${isEn ? "Rolling admission, no published deadline" : "Admission continue, sans date limite publiée"}${colon}</strong> ${continuous.map(link).join(", ")}</span></li>`);
-    }
+    // Admission continue : une école par ligne, facile à toucher. Sans le nom
+    // développé quand il suit déjà la marque (« ESIBA (École Supérieure…) »).
+    const shortLink = (id) => {
+      const name = tField(SCHOOLS[id], "name").replace(/ \((?:École Supérieure|Higher School)[^)]*\)$/, "");
+      return `<li><a href="#dates-${encodeURIComponent(id)}">${escapeHtml(name)}</a></li>`;
+    };
+    const rolling = continuous.length
+      ? `<p class="dates-rolling-title"><strong>${isEn ? "Rolling admission, no published deadline" : "Admission continue, sans date limite publiée"}${colon}</strong></p>
+      <ul class="dates-rolling">${continuous.map(shortLink).join("")}</ul>`
+      : "";
     const box = document.createElement("div");
     box.className = "dates-row dates-now";
     box.id = "maintenant";
     box.innerHTML = `
       <h3>${isEn ? "Still possible today" : "Encore possible aujourd'hui"} (${fmt(today)})</h3>
       <ul class="dates-list">${lines.join("")}</ul>
+      ${rolling}
       <p class="dates-ref-note">${
         isEn
           ? "Rolling admission does not guarantee a place mid-year: call the school before traveling. For next year's intake, the typical calendar above gives the steps in order."
           : "Une admission continue ne garantit pas une place en cours d'année : appelle l'école avant de te déplacer. Pour la rentrée suivante, le calendrier type ci-dessus donne les étapes dans l'ordre."
       }</p>`;
     return box;
+  }
+
+  // Ligne visible d'une fiche repliée : prochaine date, ou situation.
+  function schoolDatesStatus(school, next, isEn) {
+    if (next) {
+      const date = next.date.toLocaleDateString(isEn ? "en-US" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      const what = isEn ? next.en : next.fr;
+      const check = next.check ? (isEn ? ", to be confirmed" : ", à confirmer") : "";
+      return `${date}${isEn ? ":" : " :"} ${what.charAt(0).toLowerCase() + what.slice(1)}${check}`;
+    }
+    const mode = school.datesCles && school.datesCles.mode;
+    if (mode === "continue") return isEn ? "Rolling admission" : "Admission continue";
+    return isEn ? "No exact upcoming date" : "Aucune date précise à venir";
+  }
+
+  // Un lien vers une fiche (« #dates-… ») l'ouvre ; à l'arrivée sur la page,
+  // il la fait aussi venir à l'écran, comme pour les fiches écoles.
+  function openSchoolDates(hash) {
+    const id = String(hash || "").slice(1);
+    if (!/^(dates-[a-z0-9-]+|maintenant)$/.test(id)) return null;
+    const target = document.getElementById(id);
+    const details = target && target.querySelector("details");
+    if (details) details.open = true;
+    return target;
+  }
+
+  function wireSchoolDates(container) {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#dates-"]');
+      if (a) openSchoolDates(a.hash);
+    });
+    window.addEventListener("hashchange", () => openSchoolDates(window.location.hash));
+
+    // À l'impression, toutes les dates sont sur le papier.
+    let closed = [];
+    window.addEventListener("beforeprint", () => {
+      closed = Array.from(container.querySelectorAll("details:not([open])"));
+      closed.forEach((d) => { d.open = true; });
+    });
+    window.addEventListener("afterprint", () => {
+      closed.forEach((d) => { d.open = false; });
+      closed = [];
+    });
+
+    const target = openSchoolDates(window.location.hash);
+    if (!target) return;
+    const goTo = () => target.scrollIntoView({ block: "start" });
+    requestAnimationFrame(goTo);
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", () => window.setTimeout(goTo, 0), { once: true });
+    }
   }
 
   function renderSchoolDates() {
@@ -1911,10 +1970,6 @@
       if (dc && dc.urgent && dc.urgentNote) {
         bodyHtml += `<p class="dates-urgent-note">${icon("clock")}${escapeHtml(tField(dc, "urgentNote"))}</p>`;
       }
-      if (dc && dc.note) {
-        bodyHtml += `<p class="dates-note">${escapeHtml(tField(dc, "note"))}</p>`;
-      }
-
       // Libellés et valeurs traduits : chaque date de data.js porte sa
       // version anglaise ("clotureEn" à côté de "cloture", etc.).
       const fields = dc
@@ -1928,7 +1983,12 @@
         : [];
 
       if (fields.length) {
-        bodyHtml += `<ul class="dates-list">` + fields.map(([label, value]) => `<li><strong>${label}${isEn ? ":" : " :"}</strong> ${escapeHtml(value)}</li>`).join("") + `</ul>`;
+        bodyHtml += `<ul class="dates-list">` + fields.map(([label, value]) => `<li><span class="dates-line"><strong>${label}${isEn ? ":" : " :"}</strong> ${escapeHtml(value)}</span></li>`).join("") + `</ul>`;
+      }
+
+      // Les dates d'abord, l'explication ensuite.
+      if (dc && dc.note) {
+        bodyHtml += `<p class="dates-note">${escapeHtml(tField(dc, "note"))}</p>`;
       }
 
       if (dc && dc.anneeReference) {
@@ -1953,12 +2013,23 @@
 
       const siteHref = safeUrl(school.site);
       row.innerHTML = `
-        <h3>${escapeHtml(tField(school, "name"))}</h3>
-        ${bodyHtml}
-        ${siteHref ? `<a class="school-link" href="${escapeHtml(siteHref)}" target="_blank" rel="noopener noreferrer">${isEn ? "See official site" : "Voir le site officiel"}</a>` : ""}
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>${escapeHtml(tField(school, "name"))}</h3>
+              <span class="dates-status">${escapeHtml(schoolDatesStatus(school, upcoming.find((u) => u.id === id), isEn))}</span>
+            </span>
+            ${icon("chevron")}
+          </summary>
+          <div class="dates-body">
+            ${bodyHtml}
+            ${siteHref ? `<a class="school-link" href="${escapeHtml(siteHref)}" target="_blank" rel="noopener noreferrer">${isEn ? "See official site" : "Voir le site officiel"}</a>` : ""}
+          </div>
+        </details>
       `;
       container.appendChild(row);
     });
+    wireSchoolDates(container);
   }
 
   // ---- Recherche transversale (page recherche.html) ----

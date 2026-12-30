@@ -244,6 +244,7 @@
       en: 'Don\'t miss your <span class="hero-accent">deadline</span>',
     },
     "calendrier.hero.subtitle": { fr: "Le calendrier type d'une candidature au Togo, suivi des dates connues établissement par établissement. Une inscription manquée coûte souvent une année entière : avant tout engagement, vérifie chaque date directement auprès de l'école.", en: "The typical application calendar in Togo, followed by the known dates for each institution. A missed registration often costs a full year: before committing, confirm every date directly with the school." },
+    "calendrier.hero.cta": { fr: "Encore possible aujourd'hui", en: "Still possible today" },
     "calendrier.section1.title": { fr: "Le calendrier type", en: "The typical calendar" },
     "calendrier.section1.desc": {
       fr: "Un repère général : chaque établissement a son propre calendrier, parfois différent.",
@@ -251,8 +252,8 @@
     },
     "calendrier.section2.title": { fr: "Dates par école", en: "Dates by school" },
     "calendrier.section2.desc": {
-      fr: "D'abord ce qui reste possible aujourd'hui, puis les écoles avec une date à venir, celles à campagne fixe, celles en admission continue et celles sans date publiée.",
-      en: "First what is still possible today, then schools with an upcoming date, fixed-intake schools, rolling admissions and schools with no published date.",
+      fr: "D'abord ce qui reste possible aujourd'hui, puis les écoles avec une date à venir, celles à campagne fixe, celles en admission continue et celles sans date publiée. Touche une école pour voir ses dates et son contact.",
+      en: "First what is still possible today, then schools with an upcoming date, fixed-intake schools, rolling admissions and schools with no published date. Tap a school to see its dates and contact.",
     },
 
     "bourses.hero.title": {
