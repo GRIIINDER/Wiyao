@@ -6283,6 +6283,7 @@ main .badge > span {
    du doigt (les 3 groupes prenaient tout un écran). La ligne va jusqu'au
    bord : une étiquette coupée montre qu'il y a une suite. */
 @media (max-width: 640px) {
+  #domain-filters,
   #liste .filter-group > .domain-filters {
     flex-wrap: nowrap;
     margin-inline: -16px;
@@ -6292,11 +6293,22 @@ main .badge > span {
     scroll-padding-inline: 16px;
     scrollbar-width: none;
   }
+  #domain-filters::-webkit-scrollbar,
   #liste .filter-group > .domain-filters::-webkit-scrollbar {
     display: none;
   }
+  #domain-filters .domain-chip,
   #liste .filter-group .domain-chip {
     flex: none;
+  }
+
+  /* Roadmaps : moins de vide au-dessus des deux titres de section. */
+  main > :is(#par-metier, #par-competence) {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+  main > :is(#par-metier, #par-competence) > h2 {
+    margin-top: 0;
   }
 }
 

@@ -173,7 +173,8 @@
   function buildCard(id, rm, kind) {
     const total = countItems(rm);
     const done = getDoneCount(id);
-    const pct = total ? Math.round((done / total) * 100) : 0;
+    // Au moins 1 % dès la première étape cochée ; rien d'affiché avant.
+    const pct = total && done ? Math.max(1, Math.round((done / total) * 100)) : 0;
 
     const card = document.createElement("a");
     card.href = `roadmap.html?id=${encodeURIComponent(id)}`;
@@ -188,9 +189,9 @@
         ${badges ? `<div class="card-badges">${badges}</div>` : ""}
         <h3>${escapeHtml(tField(rm, "title"))}</h3>
         <p>${escapeHtml(tField(rm, "subtitle"))}</p>
-        <div class="card-meta-divider"></div>
+        ${pct ? `<div class="card-meta-divider"></div>
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="progress-label">${pct}% ${cardLabel}</span>
+        <span class="progress-label">${pct}% ${cardLabel}</span>` : ""}
       </div>
     `;
     return card;
