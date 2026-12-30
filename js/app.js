@@ -1919,23 +1919,12 @@
     return target;
   }
 
-  function wireSchoolDates(container) {
+  function wireSchoolDates() {
     document.addEventListener("click", (e) => {
       const a = e.target.closest && e.target.closest('a[href^="#dates-"]');
       if (a) openSchoolDates(a.hash);
     });
     window.addEventListener("hashchange", () => openSchoolDates(window.location.hash));
-
-    // À l'impression, toutes les dates sont sur le papier.
-    let closed = [];
-    window.addEventListener("beforeprint", () => {
-      closed = Array.from(container.querySelectorAll("details:not([open])"));
-      closed.forEach((d) => { d.open = true; });
-    });
-    window.addEventListener("afterprint", () => {
-      closed.forEach((d) => { d.open = false; });
-      closed = [];
-    });
 
     const target = openSchoolDates(window.location.hash);
     if (!target) return;
@@ -2029,7 +2018,7 @@
       `;
       container.appendChild(row);
     });
-    wireSchoolDates(container);
+    wireSchoolDates();
   }
 
   // ---- Recherche transversale (page recherche.html) ----

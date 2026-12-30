@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Bourses &amp; financement - WIYAO">
 <meta name="twitter:description" content="Financer tes études tech au Togo : bourses des écoles, bourse d'État, financement bancaire et bourses internationales accessibles aux Togolais.">
 <meta name="twitter:image" content="https://wiyao.app/icons/og/bourses-financement.png">
-<link rel="stylesheet" href="css/style.css?v=292">
+<link rel="stylesheet" href="css/style.css?v=293">
 <script src="js/lang-boot.js?v=1"></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#006a4e">
@@ -120,7 +120,7 @@
     <button type="button" class="marquee-pause" aria-pressed="false" data-i18n-aria-label="marquee.pause" aria-label="Mettre en pause le bandeau défilant"><svg class="ico-pause" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><svg class="ico-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5v14l12-7z"></path></svg></button>
   </div>
 
-  <nav class="eco-jump-nav" data-i18n-aria-label="eco.jump.aria" aria-label="Aller à une section">
+  <nav class="eco-jump-nav is-one-line" data-i18n-aria-label="eco.jump.aria" aria-label="Aller à une section">
     <a href="#ecoles" data-i18n-key="marquee.bourses.ecoles">Bourses des écoles</a>
     <a href="#etat" data-i18n-key="marquee.bourses.etat">Bourse d'État</a>
     <a href="#banque" data-i18n-key="marquee.bourses.banque">Financement bancaire</a>
@@ -135,45 +135,125 @@
       <a href="ecoles.html">Écoles &amp; universités</a>.</p>
     <div class="eco-list">
       <div class="eco-item">
-        <h3>IPNET Institute of Technology</h3>
-        <p data-i18n-key="bourses.s1.i1.p">Concours d'entrée « doté de bourse » 2026, ouvert à tous les bacheliers (5 000 FCFA d'inscription), en deux sessions : le 4 septembre dans 5 centres (Lomé, Kara, Atakpamé, Sokodé, Dapaong) et le 5 octobre à Lomé. Il donne accès à une bourse pour étudier dans l'une des 10 filières de l'école ; le montant n'est pas précisé (ipnetuniversity.com, page « Concours de bourse 2026 », consultée le 6 novembre 2026).</p>
-        <a class="eco-link" href="https://ipnetuniversity.com/#/conditionConcours" target="_blank" rel="noopener">ipnetuniversity.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>IPNET Institute of Technology</h3>
+              <span class="dates-status" data-i18n-key="bourses.s1.i1.st">Concours 2026 passé (4 septembre et 5 octobre)</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s1.i1.p">Concours d'entrée « doté de bourse » 2026, ouvert à tous les bacheliers (5 000 FCFA d'inscription), en deux sessions, toutes deux passées : le 4 septembre dans 5 centres (Lomé, Kara, Atakpamé, Sokodé, Dapaong) et le 5 octobre à Lomé. Il donnait accès à une bourse pour étudier dans l'une des 10 filières de l'école ; le montant n'était pas précisé. Pour une prochaine édition, demande à l'école (ipnetuniversity.com, page « Concours de bourse 2026 », consultée le 6 novembre 2026).</p>
+            <a class="eco-link" href="https://ipnetuniversity.com/#/conditionConcours" target="_blank" rel="noopener">ipnetuniversity.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>ESIG Global Success</h4>
-        <p data-i18n-key="bourses.s1.i2.p">Pas de programme de bourses détaillé sur le site officiel actuel : l'école met en avant la mobilité vers ses universités partenaires en France (dont Le Havre Normandie, l'UPEC et Sorbonne Paris Nord), au Canada (University of Alberta) et en Belgique (HELdB), avec une bourse dans certains cas d'après le témoignage d'un ancien étudiant (esig.tg, consulté le 6 novembre 2026). L'ancienne page FAQ, qui citait les bourses FONAP et au mérite, n'est plus en ligne.</p>
-        <a class="eco-link" href="https://esig.tg/" target="_blank" rel="noopener">esig.tg</a>
-        <a class="eco-link" href="https://admission.esig.tg/" target="_blank" rel="noopener">admission.esig.tg</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>ESIG Global Success</h3>
+              <span class="dates-status" data-i18n-key="bourses.s1.i2.st">Pas de programme de bourses détaillé</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s1.i2.p">Pas de programme de bourses détaillé sur le site officiel actuel : l'école met en avant la mobilité vers ses universités partenaires en France (dont Le Havre Normandie, l'UPEC et Sorbonne Paris Nord), au Canada (University of Alberta) et en Belgique (HELdB), avec une bourse dans certains cas d'après le témoignage d'un ancien étudiant (esig.tg, consulté le 6 novembre 2026). L'ancienne page FAQ, qui citait les bourses FONAP et au mérite, n'est plus en ligne.</p>
+            <a class="eco-link" href="https://esig.tg/" target="_blank" rel="noopener">esig.tg</a>
+            <a class="eco-link" href="https://admission.esig.tg/" target="_blank" rel="noopener">admission.esig.tg</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.h.ucao">UCAO-UUT : Génie Informatique</h4>
-        <p data-i18n-key="bourses.s1.i4.p">Bourse « Étoile Scientifique » de 200 000 FCFA/an réservée aux étudiantes inscrites en informatique, et réduction de 50 000 FCFA/an pour les étudiants d'un même parent. En 2026-2027, la bourse n'est pas cumulable avec la remise du jubilé des 20 ans (ucao-uut.tg/admissions, consulté le 6 novembre 2026).</p>
-        <a class="eco-link" href="https://ucao-uut.tg/admissions/" target="_blank" rel="noopener">ucao-uut.tg</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.ucao">UCAO-UUT : Génie Informatique</h3>
+              <span class="dates-status" data-i18n-key="bourses.s1.i4.st">200 000 FCFA par an pour les étudiantes en informatique</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s1.i4.p">Bourse « Étoile Scientifique » de 200 000 FCFA/an réservée aux étudiantes inscrites en informatique, et réduction de 50 000 FCFA/an pour les étudiants d'un même parent. En 2026-2027, la bourse n'est pas cumulable avec la remise du jubilé des 20 ans (ucao-uut.tg/admissions, consulté le 6 novembre 2026).</p>
+            <a class="eco-link" href="https://ucao-uut.tg/admissions/" target="_blank" rel="noopener">ucao-uut.tg</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.h.cadres">École des Cadres</h4>
-        <p data-i18n-key="bourses.s1.i5.p">Concours de bourses donnant droit à une réduction sur les frais de scolarité (montant non précisé). Dernière édition : 18 septembre 2025 ; aucune date annoncée pour 2026-2027 (ecoledescadres.com, consulté le 6 novembre 2026).</p>
-        <a class="eco-link" href="https://www.ecoledescadres.com/Evenements/11" target="_blank" rel="noopener">ecoledescadres.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.cadres">École des Cadres</h3>
+              <span class="dates-status" data-i18n-key="bourses.s1.i5.st">Réduction sur concours, aucune date pour 2026-2027</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s1.i5.p">Concours de bourses donnant droit à une réduction sur les frais de scolarité (montant non précisé). Dernière édition : 18 septembre 2025 ; aucune date annoncée pour 2026-2027 (ecoledescadres.com, consulté le 6 novembre 2026).</p>
+            <a class="eco-link" href="https://www.ecoledescadres.com/Evenements/11" target="_blank" rel="noopener">ecoledescadres.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.h.kara">Université de Kara</h4>
-        <p data-i18n-key="bourses.s1.i6.p">Bourses d'études de l'État et allocations de secours (gérées par la Direction des Bourses et Stages), prix d'excellence du Président, bourses de partenaires privés, soutiens réservés aux filles en sciences (STEM) et bourses de mobilité internationale (Erasmus+, coopérations bilatérales) vers des universités partenaires (univkara.tg, page « Bourses et aides financières », consultée le 6 novembre 2026).</p>
-        <a class="eco-link" href="https://univkara.tg/bourses-et-aides-financieres/" target="_blank" rel="noopener">univkara.tg</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.kara">Université de Kara</h3>
+              <span class="dates-status" data-i18n-key="bourses.s1.i6.st">Aides de l'État, prix d'excellence, bourses de partenaires</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s1.i6.p">Bourses d'études de l'État et allocations de secours (gérées par la Direction des Bourses et Stages), prix d'excellence du Président, bourses de partenaires privés, soutiens réservés aux filles en sciences (STEM) et bourses de mobilité internationale (Erasmus+, coopérations bilatérales) vers des universités partenaires (univkara.tg, page « Bourses et aides financières », consultée le 6 novembre 2026).</p>
+            <a class="eco-link" href="https://univkara.tg/bourses-et-aides-financieres/" target="_blank" rel="noopener">univkara.tg</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>ESA Togo</h4>
-        <p data-i18n-key="bourses.s1.i7.p">Pour 2026-2027, seule réduction détaillée par l'école : 20 % sur les frais d'inscription (50 000 FCFA) pour les 200 premiers inscrits (échéancier officiel du 8 juin 2026, esatogo.com). Les bannières du site qui annoncent des « bourses d'études » pour les premiers inscrits ne sont ni datées ni détaillées.</p>
-        <a class="eco-link" href="https://esatogo.com/uploads/fiche/ECHEANCIER_ESA_2026-2027.pdf" target="_blank" rel="noopener">esatogo.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>ESA Togo</h3>
+              <span class="dates-status" data-i18n-key="bourses.s1.i7.st">20 % sur l'inscription pour les 200 premiers inscrits</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s1.i7.p">Pour 2026-2027, seule réduction détaillée par l'école : 20 % sur les frais d'inscription (50 000 FCFA) pour les 200 premiers inscrits (échéancier officiel du 8 juin 2026, esatogo.com). Les bannières du site qui annoncent des « bourses d'études » pour les premiers inscrits ne sont ni datées ni détaillées.</p>
+            <a class="eco-link" href="https://esatogo.com/uploads/fiche/ECHEANCIER_ESA_2026-2027.pdf" target="_blank" rel="noopener">esatogo.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>HEST</h4>
-        <p data-i18n-key="bourses.s1.i8.p">Réductions 2026-2027 sur les frais de scolarité, non cumulables : demi-bourse (50 %) pour les 10 premiers inscrits, quart de bourse (25 %) pour les 10 suivants, 15 % pour toute inscription avant le 31 octobre 2026 (date passée) et 10 % pour les nouveaux bacheliers (hest-edu.net, page « Bourses », consultée le 8 novembre 2026).</p>
-        <a class="eco-link" href="https://hest-edu.net/bourses" target="_blank" rel="noopener">hest-edu.net</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>HEST</h3>
+              <span class="dates-status" data-i18n-key="bourses.s1.i8.st">10 % pour les nouveaux bacheliers, jusqu'à 50 % pour les premiers inscrits</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s1.i8.p">Réductions 2026-2027 sur les frais de scolarité, non cumulables : demi-bourse (50 %) pour les 10 premiers inscrits, quart de bourse (25 %) pour les 10 suivants, 15 % pour toute inscription avant le 31 octobre 2026 (date passée) et 10 % pour les nouveaux bacheliers (hest-edu.net, page « Bourses », consultée le 8 novembre 2026).</p>
+            <a class="eco-link" href="https://hest-edu.net/bourses" target="_blank" rel="noopener">hest-edu.net</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>ESGIS</h4>
-        <p data-i18n-key="bourses.s1.i9.p">Concours de bourses à l'entrée en Licence 1 et en Master : jusqu'à 75 % de réduction sur les frais de scolarité, épreuves de français, d'anglais et de culture générale (flyer officiel 2026). L'édition 2026 s'est tenue le samedi 3 octobre (esgis.org) ; la prochaine n'est pas encore annoncée.</p>
-        <a class="eco-link" href="https://www.esgis.org/event/grands-concours-de-bourses-pour-licence-1-master-2/" target="_blank" rel="noopener">esgis.org</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>ESGIS</h3>
+              <span class="dates-status" data-i18n-key="bourses.s1.i9.st">Jusqu'à 75 % de réduction, prochaine édition pas encore annoncée</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s1.i9.p">Concours de bourses à l'entrée en Licence 1 et en Master : jusqu'à 75 % de réduction sur les frais de scolarité, épreuves de français, d'anglais et de culture générale (flyer officiel 2026). L'édition 2026 s'est tenue le samedi 3 octobre (esgis.org) ; la prochaine n'est pas encore annoncée.</p>
+            <a class="eco-link" href="https://www.esgis.org/event/grands-concours-de-bourses-pour-licence-1-master-2/" target="_blank" rel="noopener">esgis.org</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -182,22 +262,52 @@
     <h2 data-i18n-key="bourses.s2.h2">Bourse d'État togolaise</h2>
     <div class="eco-list">
       <div class="eco-item">
-        <h3 data-i18n-key="bourses.s2.i1.h4">Bourse nationale</h3>
-        <p data-i18n-key="bourses.s2.i1.p">Réservée aux étudiants de nationalité togolaise <strong>déjà inscrits dans une université publique togolaise</strong>
-           (Université de Lomé, Université de Kara), avec une moyenne « assez-bien » ou plus. La procédure n'est pas
-           numérisée : le dossier se dépose physiquement, selon un calendrier fixé chaque année.</p>
-        <a class="eco-link" href="https://dbs.tg/fr/node/67" target="_blank" rel="noopener" data-i18n-key="bourses.link.dbs">dbs.tg : Direction des Bourses et Stages</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.s2.i1.h4">Bourse nationale</h3>
+              <span class="dates-status" data-i18n-key="bourses.s2.i1.st">Pour les inscrits à l'université publique, « assez-bien » ou plus</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s2.i1.p">Réservée aux étudiants de nationalité togolaise <strong>déjà inscrits dans une université publique togolaise</strong>
+               (Université de Lomé, Université de Kara), avec une moyenne « assez-bien » ou plus. La procédure n'est pas
+               numérisée : le dossier se dépose physiquement, selon un calendrier fixé chaque année.</p>
+            <a class="eco-link" href="https://dbs.tg/fr/node/67" target="_blank" rel="noopener" data-i18n-key="bourses.link.dbs">dbs.tg : Direction des Bourses et Stages</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.s2.i2.h4">Bourses de coopération (étudier à l'étranger)</h4>
-        <p data-i18n-key="bourses.s2.i2.p">Bourses d'États et d'organismes partenaires, relayées par la DBS : AMCI (Maroc), bourse d'excellence de l'UEMOA, bourses vers le Brésil et d'autres pays partenaires. Chaque programme a ses propres critères et dates, publiés au fil de l'année : l'appel pour l'AMCI 2026-2027, par exemple, publié le 20 mai 2026, a fermé dès le 29 mai 2026 (dossiers déposés en personne à la DBS), et la liste des boursiers retenus est parue le 27 août 2026.</p>
-        <a class="eco-link" href="https://dbs.tg/fr/node/132" target="_blank" rel="noopener">dbs.tg</a>
-        <a class="eco-link" href="https://www.emploitogo.info/bourses-detudes-maroc-2026-togo-terminale/" target="_blank" rel="noopener">emploitogo.info</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.s2.i2.h4">Bourses de coopération (étudier à l'étranger)</h3>
+              <span class="dates-status" data-i18n-key="bourses.s2.i2.st">Maroc, UEMOA, Brésil : appels publiés au fil de l'année</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s2.i2.p">Bourses d'États et d'organismes partenaires, relayées par la DBS : AMCI (Maroc), bourse d'excellence de l'UEMOA, bourses vers le Brésil et d'autres pays partenaires. Chaque programme a ses propres critères et dates, publiés au fil de l'année : l'appel pour l'AMCI 2026-2027, par exemple, publié le 20 mai 2026, a fermé dès le 29 mai 2026 (dossiers déposés en personne à la DBS), et la liste des boursiers retenus est parue le 27 août 2026.</p>
+            <a class="eco-link" href="https://dbs.tg/fr/node/132" target="_blank" rel="noopener">dbs.tg</a>
+            <a class="eco-link" href="https://www.emploitogo.info/bourses-detudes-maroc-2026-togo-terminale/" target="_blank" rel="noopener">emploitogo.info</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.s2.i3.h4">Allocations de secours</h4>
-        <p data-i18n-key="bourses.s2.i3.p">Aide financière annuelle de l'État pour les étudiants togolais non boursiers reconnus nécessiteux, inscrits dans une université publique togolaise : demande à adresser également à la DBS.</p>
-        <a class="eco-link" href="https://dbs.tg/fr/node/66" target="_blank" rel="noopener">dbs.tg</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.s2.i3.h4">Allocations de secours</h3>
+              <span class="dates-status" data-i18n-key="bourses.s2.i3.st">Université publique : aide annuelle aux non-boursiers dans le besoin</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s2.i3.p">Aide financière annuelle de l'État pour les étudiants togolais non boursiers reconnus nécessiteux, inscrits dans une université publique togolaise : demande à adresser également à la DBS.</p>
+            <a class="eco-link" href="https://dbs.tg/fr/node/66" target="_blank" rel="noopener">dbs.tg</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -206,14 +316,34 @@
     <h2 data-i18n-key="bourses.s3.h2">Financement bancaire</h2>
     <div class="eco-list">
       <div class="eco-item">
-        <h3 data-i18n-key="bourses.h.credit">Crédit scolaire : Orabank Togo</h3>
-        <p data-i18n-key="bourses.s3.i1.p">Crédit à très court terme (10 mois) pour financer les dépenses de rentrée, destiné aux salariés : jusqu'à un mois de salaire net, dans la limite de 2 000 000 FCFA, au taux de 8,5 % hors taxe (TAF), mis en place en 72 heures, avec domiciliation du salaire. Une piste pour tes parents plutôt que pour toi.</p>
-        <a class="eco-link" href="https://www.orabank.net/fr/filiale/togo/particulier/offres/credits-et-facilites/credit-scolaire" target="_blank" rel="noopener" data-i18n-key="bourses.link.credit">orabank.net : crédit scolaire</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.credit">Crédit scolaire : Orabank Togo</h3>
+              <span class="dates-status" data-i18n-key="bourses.s3.i1.st">Pour tes parents salariés : 2 000 000 FCFA au plus, sur 10 mois</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s3.i1.p">Crédit à très court terme (10 mois) pour financer les dépenses de rentrée, destiné aux salariés : jusqu'à un mois de salaire net, dans la limite de 2 000 000 FCFA, au taux de 8,5 % hors taxe (TAF), mis en place en 72 heures, avec domiciliation du salaire. Une piste pour tes parents plutôt que pour toi.</p>
+            <a class="eco-link" href="https://www.orabank.net/fr/filiale/togo/particulier/offres/credits-et-facilites/credit-scolaire" target="_blank" rel="noopener" data-i18n-key="bourses.link.credit">orabank.net : crédit scolaire</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.h.pack">Pack Étudiants : Orabank Togo</h4>
-        <p data-i18n-key="bourses.s3.i2.p">Offre bancaire pour élèves et étudiants inscrits dans une école publique ou privée (compte épargne rémunéré, carte Visa Classic, SMS Banking Oramobile, e-relevé et My KEAZ) : pas un prêt en soi, mais une base pour gérer ton budget d'études.</p>
-        <a class="eco-link" href="https://www.orabank.net/fr/filiale/togo/particulier/offres/packages/comptes/pack-etudiants" target="_blank" rel="noopener" data-i18n-key="bourses.link.pack">orabank.net : pack étudiants</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.pack">Pack Étudiants : Orabank Togo</h3>
+              <span class="dates-status" data-i18n-key="bourses.s3.i2.st">Compte et carte pour gérer ton budget, pas un prêt</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s3.i2.p">Offre bancaire pour élèves et étudiants inscrits dans une école publique ou privée (compte épargne rémunéré, carte Visa Classic, SMS Banking Oramobile, e-relevé et My KEAZ) : pas un prêt en soi, mais une base pour gérer ton budget d'études.</p>
+            <a class="eco-link" href="https://www.orabank.net/fr/filiale/togo/particulier/offres/packages/comptes/pack-etudiants" target="_blank" rel="noopener" data-i18n-key="bourses.link.pack">orabank.net : pack étudiants</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -223,27 +353,67 @@
     <p class="category-desc" data-i18n-key="bourses.s4.desc">Utiles surtout après une Licence, pour un Master ou une spécialisation : à garder en tête pour plus tard dans ton parcours.</p>
     <div class="eco-list">
       <div class="eco-item">
-        <h3 data-i18n-key="bourses.h.auf">AUF : Agence Universitaire de la Francophonie</h3>
-        <p data-i18n-key="bourses.s4.i1.p">L'Agence universitaire de la Francophonie publie au fil de l'année des appels à candidatures, dont des bourses de mobilité et de recherche ; l'Université de Kara la cite parmi les bourses de ses partenaires. Les conditions changent à chaque appel : vérifie sur la page des appels de l'AUF que ton pays et ton établissement sont éligibles.</p>
-        <a class="eco-link" href="https://www.auf.org/appels-a-candidatures/" target="_blank" rel="noopener">auf.org</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.auf">AUF : Agence Universitaire de la Francophonie</h3>
+              <span class="dates-status" data-i18n-key="bourses.s4.i1.st">Appels publiés au fil de l'année, conditions variables</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s4.i1.p">L'Agence universitaire de la Francophonie publie au fil de l'année des appels à candidatures, dont des bourses de mobilité et de recherche ; l'Université de Kara la cite parmi les bourses de ses partenaires. Les conditions changent à chaque appel : vérifie sur la page des appels de l'AUF que ton pays et ton établissement sont éligibles.</p>
+            <a class="eco-link" href="https://www.auf.org/appels-a-candidatures/" target="_blank" rel="noopener">auf.org</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Learn Africa Canarias</h4>
-        <p data-i18n-key="bourses.s4.i2.p">Programme de la Fondation Femmes pour l'Afrique (Fundación Mujeres por África) pour les étudiantes et diplômées de tout le continent africain : des cours en ligne donnés par des universités et instituts des Canaries (Espagne), suivis sans quitter son pays. L'édition 2026 offrait plus de 450 bourses (une formation spécialisée et un cours d'espagnol par candidate), pour des cours de juillet à novembre 2026. Relayé notamment par <a href="ecosysteme.html#communautes">Togolaises In Science</a>.</p>
-        <a class="eco-link" href="https://mujeresporafrica.es/lac-programa-2026/" target="_blank" rel="noopener">mujeresporafrica.es</a>
-        <a class="eco-link" href="https://exteriores.gob.es/Consulados/tanger/es/Comunicacion/Noticias/Paginas/Articulos/Learn-Africa-Canarias.aspx" target="_blank" rel="noopener">exteriores.gob.es</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Learn Africa Canarias</h3>
+              <span class="dates-status" data-i18n-key="bourses.s4.i2.st">Cours en ligne pour les femmes, édition 2026 de juillet à novembre</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s4.i2.p">Programme de la Fondation Femmes pour l'Afrique (Fundación Mujeres por África) pour les étudiantes et diplômées de tout le continent africain : des cours en ligne donnés par des universités et instituts des Canaries (Espagne), suivis sans quitter son pays. L'édition 2026 offrait plus de 450 bourses (une formation spécialisée et un cours d'espagnol par candidate), pour des cours de juillet à novembre 2026. Relayé notamment par <a href="ecosysteme.html#communautes">Togolaises In Science</a>.</p>
+            <a class="eco-link" href="https://mujeresporafrica.es/lac-programa-2026/" target="_blank" rel="noopener">mujeresporafrica.es</a>
+            <a class="eco-link" href="https://exteriores.gob.es/Consulados/tanger/es/Comunicacion/Noticias/Paginas/Articulos/Learn-Africa-Canarias.aspx" target="_blank" rel="noopener">exteriores.gob.es</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.h.uemoa">Bourses d'Excellence UEMOA</h4>
-        <p data-i18n-key="bourses.s4.i3.p">Bourses d'excellence de l'UEMOA pour des étudiants méritants de chaque État membre, dont le Togo : licence, master ou doctorat dans un établissement implanté dans l'Union (formations en ligne exclues), non cumulables avec une autre bourse. Candidature en ligne ; l'appel 2026 a fermé le 30 août 2026.</p>
-        <a class="eco-link" href="https://dbs.tg/fr/node/131" target="_blank" rel="noopener">dbs.tg</a>
-        <a class="eco-link" href="https://www.uemoa.int/bourse-excellence-uemoa" target="_blank" rel="noopener">uemoa.int</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.uemoa">Bourses d'Excellence UEMOA</h3>
+              <span class="dates-status" data-i18n-key="bourses.s4.i3.st">Licence, master ou doctorat, appel 2026 fermé le 30 août</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s4.i3.p">Bourses d'excellence de l'UEMOA pour des étudiants méritants de chaque État membre, dont le Togo : licence, master ou doctorat dans un établissement implanté dans l'Union (formations en ligne exclues), non cumulables avec une autre bourse. Candidature en ligne ; l'appel 2026 a fermé le 30 août 2026.</p>
+            <a class="eco-link" href="https://dbs.tg/fr/node/131" target="_blank" rel="noopener">dbs.tg</a>
+            <a class="eco-link" href="https://www.uemoa.int/bourse-excellence-uemoa" target="_blank" rel="noopener">uemoa.int</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.h.france">Bourses France Excellence (Campus France Togo)</h4>
-        <p data-i18n-key="bourses.s4.i4.p">Bourses du gouvernement français, gérées par l'ambassade de France au Togo. L'appel 2026-2027 visait les doctorants, pas les bacheliers : nationalité togolaise, 35 ans au plus, Master 2 ou équivalent avec au moins 15/20 de moyenne, préadmission dans un établissement français, séjours en France de 12 mois au plus en alternance avec le Togo (thèses en cotutelle prioritaires ; numérique et IA parmi les filières prioritaires). Candidatures closes le 24 mai 2026.</p>
-        <a class="eco-link" href="https://tg.diplomatie.gouv.fr/poursuivez-vos-etudes-superieures-2026-2027-en-france-grace-aux-bourses-france-excellence" target="_blank" rel="noopener" data-i18n-key="bourses.link.france">tg.diplomatie.gouv.fr : appel 2026-2027</a>
-        <a class="eco-link" href="https://www.togo.campusfrance.org/" target="_blank" rel="noopener">togo.campusfrance.org</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.france">Bourses France Excellence (Campus France Togo)</h3>
+              <span class="dates-status" data-i18n-key="bourses.s4.i4.st">Appel 2026-2027 pour doctorants, clos le 24 mai 2026</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s4.i4.p">Bourses du gouvernement français, gérées par l'ambassade de France au Togo. L'appel 2026-2027 visait les doctorants, pas les bacheliers : nationalité togolaise, 35 ans au plus, Master 2 ou équivalent avec au moins 15/20 de moyenne, préadmission dans un établissement français, séjours en France de 12 mois au plus en alternance avec le Togo (thèses en cotutelle prioritaires ; numérique et IA parmi les filières prioritaires). Candidatures closes le 24 mai 2026.</p>
+            <a class="eco-link" href="https://tg.diplomatie.gouv.fr/poursuivez-vos-etudes-superieures-2026-2027-en-france-grace-aux-bourses-france-excellence" target="_blank" rel="noopener" data-i18n-key="bourses.link.france">tg.diplomatie.gouv.fr : appel 2026-2027</a>
+            <a class="eco-link" href="https://www.togo.campusfrance.org/" target="_blank" rel="noopener">togo.campusfrance.org</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -253,31 +423,81 @@
     <p class="category-desc" data-i18n-key="bourses.s5.desc">Une alternative ou un complément à un cursus classique, surtout pour démarrer ou tester un domaine avant de s'engager financièrement.</p>
     <div class="eco-list">
       <div class="eco-item">
-        <h3 data-i18n-key="bourses.h.acan">ACAN : Académie Numérique</h3>
-        <p data-i18n-key="bourses.s5.i1.p">Académie numérique installée à Adidogomé (Lomé). Ses formations longues sont payantes (design graphique : 150 000 FCFA pour 6 mois, session ouverte depuis le 12 octobre 2026), mais elle organise régulièrement des événements gratuits, en ligne ou à Lomé : webinaires, conférences, master classes.</p>
-        <a class="eco-link" href="https://acanafrica.com/evenements" target="_blank" rel="noopener">acanafrica.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Campus 42 Lomé</h3>
+              <span class="dates-status" data-i18n-key="bourses.s5.i42.st">École de code gratuite, sans condition de diplôme</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s5.i42.p">École de code gratuite et sans condition de diplôme, où l'on entre par une sélection intensive de quatre semaines (la « Piscine ») : sa présentation est sur la page Écosystème.</p>
+            <a class="eco-link" href="ecosysteme.html#hubs" data-i18n-key="bourses.s5.i42.link">Voir sa fiche (Écosystème)</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.h.national">Programme national IA, Programmation &amp; Anglais</h4>
-        <p data-i18n-key="bourses.s5.i2.p">Programme gratuit du Ministère de la Transformation Numérique, destiné aux étudiants des universités et écoles togolaises : plateforme d'apprentissage avec IA, assistant pédagogique disponible 24h/24, contenus en français et en anglais, accompagnement par des tuteurs universitaires, format hybride en ligne et présentiel.</p>
-        <a class="eco-link" href="https://cio-mag.com/transformation-numerique-les-jeunes-cibles-dun-vaste-programme-de-formation-au-togo/" target="_blank" rel="noopener">cio-mag.com</a>
-        <a class="eco-link" href="https://numerique.gouv.tg/projets/programme-national-de-formation-en-intelligence-artificielle-en-programmation-informatique-et-en-anglais" target="_blank" rel="noopener">numerique.gouv.tg</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.dclic">D-CLIC : OIF</h3>
+              <span class="dates-status" data-i18n-key="bourses.s5.i3.st">Formations gratuites : web, mobile, marketing, IA, data</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s5.i3.p">Formations gratuites aux métiers du numérique (développement web/mobile, marketing digital, IA, data, et depuis juillet 2026 la fabrication numérique/FabLab) portées par l'Organisation Internationale de la Francophonie : plus de 600 jeunes togolais formés depuis 2024. Détails dans l'<a href="ecosysteme.html#hubs">écosystème togolais</a>.</p>
+            <a class="eco-link" href="https://www.lesopportunites.com/opportunite/afrique/formation/developpeur-web-mobile/loif-lance-un-appel-a-candidatures-pour-permettre-aux-jeunes-francophones-de-suivre-trois-formations-gratuites-et-certifiantes-entierement-a-distance/" target="_blank" rel="noopener">lesopportunites.com</a>
+            <a class="eco-link" href="https://www.francophonie.org/togo-lancement-des-formations-aux-metiers-de-la-fabrication-numerique-8615" target="_blank" rel="noopener">francophonie.org</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.h.dclic">D-CLIC : OIF</h4>
-        <p data-i18n-key="bourses.s5.i3.p">Formations gratuites aux métiers du numérique (développement web/mobile, marketing digital, IA, data, et depuis juillet 2026 la fabrication numérique/FabLab) portées par l'Organisation Internationale de la Francophonie : plus de 600 jeunes togolais formés depuis 2024. Détails dans l'<a href="ecosysteme.html#hubs">écosystème togolais</a>.</p>
-        <a class="eco-link" href="https://www.lesopportunites.com/opportunite/afrique/formation/developpeur-web-mobile/loif-lance-un-appel-a-candidatures-pour-permettre-aux-jeunes-francophones-de-suivre-trois-formations-gratuites-et-certifiantes-entierement-a-distance/" target="_blank" rel="noopener">lesopportunites.com</a>
-        <a class="eco-link" href="https://www.francophonie.org/togo-lancement-des-formations-aux-metiers-de-la-fabrication-numerique-8615" target="_blank" rel="noopener">francophonie.org</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.national">Programme national IA, Programmation &amp; Anglais</h3>
+              <span class="dates-status" data-i18n-key="bourses.s5.i2.st">Programme gratuit du ministère pour les étudiants</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s5.i2.p">Programme gratuit du Ministère de la Transformation Numérique, destiné aux étudiants des universités et écoles togolaises : plateforme d'apprentissage avec IA, assistant pédagogique disponible 24h/24, contenus en français et en anglais, accompagnement par des tuteurs universitaires, format hybride en ligne et présentiel.</p>
+            <a class="eco-link" href="https://cio-mag.com/transformation-numerique-les-jeunes-cibles-dun-vaste-programme-de-formation-au-togo/" target="_blank" rel="noopener">cio-mag.com</a>
+            <a class="eco-link" href="https://numerique.gouv.tg/projets/programme-national-de-formation-en-intelligence-artificielle-en-programmation-informatique-et-en-anglais" target="_blank" rel="noopener">numerique.gouv.tg</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Campus 42 Lomé</h4>
-        <p data-i18n-key="bourses.s5.i42.p">École de code gratuite et sans condition de diplôme, où l'on entre par une sélection intensive de quatre semaines (la « Piscine ») : sa présentation est sur la page Écosystème.</p>
-        <a class="eco-link" href="ecosysteme.html#hubs" data-i18n-key="bourses.s5.i42.link">Voir sa fiche (Écosystème)</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.s5.i4.h4">Ressources en ligne gratuites</h3>
+              <span class="dates-status" data-i18n-key="bourses.s5.i4.st">Documentation et cours en ligne pour apprendre sans frais</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s5.i4.p">Les roadmaps WIYAO s'appuient largement sur des ressources gratuites (documentation officielle, cours en ligne) : de quoi apprendre l'essentiel d'un métier sans frais avant de choisir une école.</p>
+            <a class="eco-link" href="roadmaps.html" data-i18n-key="bourses.s5.i4.link">Voir les roadmaps</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="bourses.s5.i4.h4">Ressources en ligne gratuites</h4>
-        <p data-i18n-key="bourses.s5.i4.p">Les roadmaps WIYAO s'appuient largement sur des ressources gratuites (documentation officielle, cours en ligne) : de quoi apprendre l'essentiel d'un métier sans frais avant de choisir une école.</p>
-        <a class="eco-link" href="index.html" data-i18n-key="bourses.s5.i4.link">Voir les roadmaps</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="bourses.h.acan">ACAN : Académie Numérique</h3>
+              <span class="dates-status" data-i18n-key="bourses.s5.i1.st">Événements gratuits, mais formations longues payantes</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="bourses.s5.i1.p">Académie numérique installée à Adidogomé (Lomé). Ses formations longues sont payantes (design graphique : 150 000 FCFA pour 6 mois, session ouverte depuis le 12 octobre 2026), mais elle organise régulièrement des événements gratuits, en ligne ou à Lomé : webinaires, conférences, master classes.</p>
+            <a class="eco-link" href="https://acanafrica.com/evenements" target="_blank" rel="noopener">acanafrica.com</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -336,8 +556,8 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=212"></script>
-<script src="js/nav.js?v=33"></script>
+<script src="js/i18n.js?v=213"></script>
+<script src="js/nav.js?v=34"></script>
 <script src="js/assistant.js?v=7"></script>
 <script src="js/vendor/gsap.min.js?v=3150"></script>
 <script src="js/anim.js?v=10"></script>

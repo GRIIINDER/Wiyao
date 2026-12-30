@@ -647,3 +647,17 @@
   window.addEventListener("load", refreshAll);
   document.addEventListener("wiyao:langchange", refreshAll);
 })();
+
+// Fiches repliées (Calendrier, Bourses) : toutes ouvertes à l'impression,
+// refermées ensuite.
+(function () {
+  let closed = [];
+  window.addEventListener("beforeprint", function () {
+    closed = Array.from(document.querySelectorAll("details.dates-details:not([open])"));
+    closed.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    closed.forEach(function (d) { d.open = false; });
+    closed = [];
+  });
+})();

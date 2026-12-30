@@ -6779,6 +6779,46 @@ main .dates-details > summary .dates-status {
   }
 }
 
+/* Bourses (2026-12-30, à la demande de l'utilisateur) : mêmes fiches
+   repliées que le Calendrier, une par ligne ; sur téléphone, sommaire sur une
+   ligne qui défile du doigt et moins de vide au-dessus des titres. */
+.eco-list:has(> .eco-item > .dates-details) {
+  grid-template-columns: 1fr;
+}
+
+.eco-item:has(> .dates-details) {
+  padding: 0;
+}
+
+.dates-body > .eco-link {
+  margin-right: 16px;
+}
+
+@media (max-width: 640px) {
+  main > .eco-jump-nav.is-one-line {
+    flex-wrap: nowrap;
+    margin: 28px -16px 0;
+    padding: 4px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .eco-jump-nav.is-one-line::-webkit-scrollbar {
+    display: none;
+  }
+  .eco-jump-nav.is-one-line a {
+    flex: none;
+  }
+  main > .eco-section:has(.dates-details) {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+  main > .eco-section:has(.dates-details) > h2 {
+    margin-top: 0;
+  }
+}
+
 /* « Tu pars de zéro ? » d'une roadmap (champ debut, 2026-11-12) : encart
    lisible avant l'étape 1, pas la petite note de l'en-tête. */
 #roadmap-detail .togo-notice.roadmap-start {
