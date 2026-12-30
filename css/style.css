@@ -6706,7 +6706,7 @@ main .dates-rolling-title {
 }
 
 /* Bouton de l'introduction vers « Encore possible aujourd'hui ». */
-.hero-text > .btn[href="#maintenant"] {
+.hero-text > .btn:is([href="#maintenant"], [href="#guide"]) {
   margin-top: 20px;
 }
 
@@ -6810,7 +6810,8 @@ main .dates-details > summary .dates-status {
   .eco-jump-nav.is-one-line a {
     flex: none;
   }
-  main > .eco-section:has(.dates-details) {
+  main > .eco-section:has(.dates-details),
+  .eco-jump-nav.is-one-line ~ #guide {
     padding-top: 40px;
     padding-bottom: 48px;
   }

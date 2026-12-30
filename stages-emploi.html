@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Stages &amp; emploi - WIYAO">
 <meta name="twitter:description" content="Où chercher un stage ou un emploi tech au Togo : plateformes, employeurs qui recrutent, ressources communautaires, et un guide pratique pour se préparer.">
 <meta name="twitter:image" content="https://wiyao.app/icons/og/stages-emploi.png">
-<link rel="stylesheet" href="css/style.css?v=293">
+<link rel="stylesheet" href="css/style.css?v=294">
 <script src="js/lang-boot.js?v=1"></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#006a4e">
@@ -95,6 +95,7 @@
     <div class="hero-text">
       <h1 data-i18n-key="stages.hero.title">Et après la <span class="hero-accent">formation</span> ?</h1>
       <p data-i18n-key="stages.hero.subtitle">Où chercher un stage ou un premier emploi dans la tech au Togo, et comment mettre toutes les chances de ton côté. Cette page recense des ressources durables plutôt que des offres ponctuelles, trop éphémères pour rester fiables : pour celles-ci, consulte les plateformes présentées ci-dessous.</p>
+      <a class="btn" href="#guide" data-i18n-key="stages.hero.cta">Décrocher un stage : 6 conseils</a>
       <p class="hero-guide" data-i18n-key="stages.hero.propose">Une entreprise togolaise qui recrute manque à l'appel ? <a href="proposer.html">Propose-la</a> : nous la vérifions avant de l'ajouter.</p>
     </div>
     <div class="hero-art">
@@ -120,7 +121,7 @@
     <button type="button" class="marquee-pause" aria-pressed="false" data-i18n-aria-label="marquee.pause" aria-label="Mettre en pause le bandeau défilant"><svg class="ico-pause" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><svg class="ico-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5v14l12-7z"></path></svg></button>
   </div>
 
-  <nav class="eco-jump-nav" data-i18n-aria-label="eco.jump.aria" aria-label="Aller à une section">
+  <nav class="eco-jump-nav is-one-line" data-i18n-aria-label="eco.jump.aria" aria-label="Aller à une section">
     <a href="#plateformes" data-i18n-key="marquee.stages.plateformes">Plateformes d'emploi</a>
     <a href="#employeurs" data-i18n-key="marquee.stages.employeurs">Employeurs</a>
     <a href="#ressources-locales" data-i18n-key="marquee.stages.ressources">Ressources locales</a>
@@ -131,84 +132,244 @@
     <h2 data-i18n-key="stages.s1.h2">Plateformes d'emploi et de stage</h2>
     <div class="eco-list">
       <div class="eco-item">
-        <h3 data-i18n-key="stages.h.anpe">ANPE : Agence Nationale Pour l'Emploi</h3>
-        <p data-i18n-key="stages.s1.i1.p">Agence publique togolaise de l'emploi. Sa page « métiers porteurs » classe les métiers informatiques parmi les secteurs prioritaires (ingénieur systèmes/réseau, télécom, développeur, administrateur système, gestionnaire de projet IT...) et référence les écoles qui y forment.</p>
-        <a class="eco-link" href="https://anpetogo.org/" target="_blank" rel="noopener">anpetogo.org</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.h.anpe">ANPE : Agence Nationale Pour l'Emploi</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i1.st">Agence publique, liste les métiers porteurs et les écoles</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i1.p">Agence publique togolaise de l'emploi. Sa page « métiers porteurs » classe les métiers informatiques parmi les secteurs prioritaires (ingénieur systèmes/réseau, télécom, développeur, administrateur système, gestionnaire de projet IT...) et référence les écoles qui y forment.</p>
+            <a class="eco-link" href="https://anpetogo.org/" target="_blank" rel="noopener">anpetogo.org</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Emploi.tg</h4>
-        <p data-i18n-key="stages.s1.i2.p">Portail généraliste avec des pages dédiées Informatique et Développeur (offres Flutter, Java Spring, Angular, React Native déjà vues). Le site bloque la vérification automatisée directe, mais son activité est confirmée par de nombreuses sources croisées.</p>
-        <a class="eco-link" href="https://www.emploi.tg" target="_blank" rel="noopener">emploi.tg</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Emploi.tg</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i2.st">Portail généraliste, pages Informatique et Développeur</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i2.p">Portail généraliste avec des pages dédiées Informatique et Développeur (offres Flutter, Java Spring, Angular, React Native déjà vues).</p>
+            <a class="eco-link" href="https://www.emploi.tg" target="_blank" rel="noopener">emploi.tg</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="brand.jobrelais">JobRelais</h4>
-        <p data-i18n-key="stages.s1.i3.p">Cabinet de recrutement basé à Lomé, très actif (emplois, stages, concours, bourses). Pas de catégorie informatique dédiée, mais des offres tech y apparaissent régulièrement.</p>
-        <a class="eco-link" href="https://www.jobrelais.com" target="_blank" rel="noopener">jobrelais.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="brand.jobrelais">JobRelais</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i3.st">Cabinet de Lomé : emplois, stages, concours, bourses</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i3.p">Cabinet de recrutement basé à Lomé, très actif (emplois, stages, concours, bourses). Pas de catégorie informatique dédiée, mais des offres tech y apparaissent régulièrement.</p>
+            <a class="eco-link" href="https://www.jobrelais.com" target="_blank" rel="noopener">jobrelais.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Novojob (Togo)</h4>
-        <p data-i18n-key="stages.s1.i4.p">Portail régional ouest-africain avec une catégorie Informatique dédiée pour le Togo : la structure existe, le volume d'offres varie selon les périodes.</p>
-        <a class="eco-link" href="https://www.novojob.com/togo" target="_blank" rel="noopener">novojob.com/togo</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Novojob (Togo)</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i4.st">Portail ouest-africain, catégorie Informatique pour le Togo</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i4.p">Portail régional ouest-africain avec une catégorie Informatique dédiée pour le Togo : la structure existe, le volume d'offres varie selon les périodes.</p>
+            <a class="eco-link" href="https://www.novojob.com/togo" target="_blank" rel="noopener">novojob.com/togo</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>EmploiTogo.info</h4>
-        <p data-i18n-key="stages.s1.i5.p">Utile surtout pour les formations tech (Python, DevOps &amp; Cloud, IA, Power BI) plutôt que pour les offres d'emploi à proprement parler.</p>
-        <a class="eco-link" href="https://www.emploitogo.info" target="_blank" rel="noopener">emploitogo.info</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>EmploiTogo.info</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i5.st">Surtout utile pour les formations tech</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i5.p">Utile surtout pour les formations tech (Python, DevOps &amp; Cloud, IA, Power BI) plutôt que pour les offres d'emploi à proprement parler.</p>
+            <a class="eco-link" href="https://www.emploitogo.info" target="_blank" rel="noopener">emploitogo.info</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Wiijob</h4>
-        <p data-i18n-key="stages.s1.i6.p">Portail généraliste avec une catégorie Informatique très détaillée (développeur, ingénieur systèmes, technicien support, responsable informatique...), offres pour le Togo confirmées.</p>
-        <a class="eco-link" href="https://wiijob.com/offres-emploi-localisation/togo/" target="_blank" rel="noopener">wiijob.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Go Africa Online</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i7.st">Annuaire d'entreprises et offres d'emploi au Togo</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i7.p">Annuaire d'entreprises et portail d'offres d'emploi panafricain avec une section togolaise active ; profil professionnel gratuit et candidature en ligne.</p>
+            <a class="eco-link" href="https://www.goafricaonline.com/tg" target="_blank" rel="noopener">goafricaonline.com/tg</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Go Africa Online</h4>
-        <p data-i18n-key="stages.s1.i7.p">Annuaire d'entreprises et portail d'offres d'emploi panafricain avec une section togolaise active ; profil professionnel gratuit et candidature en ligne.</p>
-        <a class="eco-link" href="https://www.goafricaonline.com/tg" target="_blank" rel="noopener">goafricaonline.com/tg</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>RMO Togo</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i8.st">Cabinet de recrutement régional, catégorie Informatique</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i8.p">Cabinet de recrutement régional (Togo, Sénégal, Mali, Côte d'Ivoire, Burkina Faso) avec une catégorie Informatique dédiée dans son moteur de recherche d'offres.</p>
+            <a class="eco-link" href="https://www.rmo-jobcenter.com/fr/togo/offres-emploi.html" target="_blank" rel="noopener">rmo-jobcenter.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>RMO Togo</h4>
-        <p data-i18n-key="stages.s1.i8.p">Cabinet de recrutement régional (Togo, Sénégal, Mali, Côte d'Ivoire, Burkina Faso) avec une catégorie Informatique dédiée dans son moteur de recherche d'offres.</p>
-        <a class="eco-link" href="https://www.rmo-jobcenter.com/fr/togo/offres-emploi.html" target="_blank" rel="noopener">rmo-jobcenter.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Taf4All</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i9.st">Offres au Togo, conseils et outils de CV</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i9.p">Agrégateur d'offres pour le Togo avec conseils de recherche d'emploi et outils de CV, met en avant les secteurs porteurs locaux (numérique, banque, logistique portuaire).</p>
+            <a class="eco-link" href="https://www.taf4all.fr/emploi/togo" target="_blank" rel="noopener">taf4all.fr/emploi/togo</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Taf4All</h4>
-        <p data-i18n-key="stages.s1.i9.p">Agrégateur d'offres pour le Togo avec conseils de recherche d'emploi et outils de CV, met en avant les secteurs porteurs locaux (numérique, banque, logistique portuaire).</p>
-        <a class="eco-link" href="https://www.taf4all.fr/emploi/togo" target="_blank" rel="noopener">taf4all.fr/emploi/togo</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.h.aggregators">Agrégateurs internationaux (Indeed, Jooble)</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i10.st">En complément, surtout pour les entreprises internationales</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i10.p">Les grands moteurs de recherche d'emploi mondiaux indexent aussi des offres basées à Lomé et au Togo : utile en complément des plateformes locales, surtout pour les entreprises internationales.</p>
+            <a class="eco-link" href="https://fr.indeed.com/q-togo-emplois.html" target="_blank" rel="noopener">indeed.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="stages.h.aggregators">Agrégateurs internationaux (Indeed, Jooble)</h4>
-        <p data-i18n-key="stages.s1.i10.p">Les grands moteurs de recherche d'emploi mondiaux indexent aussi des offres basées à Lomé et au Togo : utile en complément des plateformes locales, surtout pour les entreprises internationales.</p>
-        <a class="eco-link" href="https://fr.indeed.com/q-togo-emplois.html" target="_blank" rel="noopener">indeed.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Jobaat</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i11.st">Surtout marketing digital et community management</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i11.p">Portail généraliste avec une section Togo active : particulièrement utile pour les profils marketing digital et community management, moins représentés sur les autres plateformes de cette liste.</p>
+            <a class="eco-link" href="https://www.jobaat.com" target="_blank" rel="noopener">jobaat.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Jobaat</h4>
-        <p data-i18n-key="stages.s1.i11.p">Portail généraliste avec une section Togo active : particulièrement utile pour les profils marketing digital et community management, moins représentés sur les autres plateformes de cette liste.</p>
-        <a class="eco-link" href="https://www.jobaat.com" target="_blank" rel="noopener">jobaat.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="brand.eti">Emploi Togo Intérim</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i13.st">Placement et intérim, à Lomé et dans les autres villes</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i13.p">Agence togolaise de placement et d'intérim, avec une catégorie Informatique dédiée dans son moteur de recherche d'offres et une couverture au-delà de Lomé (Kara, Sokodé, Atakpamé, Kpalimé, Dapaong...).</p>
+            <a class="eco-link" href="https://emploitogo.com/" target="_blank" rel="noopener">emploitogo.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="brand.eti">Emploi Togo Intérim</h4>
-        <p data-i18n-key="stages.s1.i13.p">Agence togolaise de placement et d'intérim, avec une catégorie Informatique dédiée dans son moteur de recherche d'offres et une couverture au-delà de Lomé (Kara, Sokodé, Atakpamé, Kpalimé, Dapaong...).</p>
-        <a class="eco-link" href="https://emploitogo.com/" target="_blank" rel="noopener">emploitogo.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>EdoMatch</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i14.st">Rassemble les offres des principales plateformes du pays</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i14.p">Agrégateur togolais assisté par IA : rassemble en une seule recherche les offres des principales plateformes du pays, classées selon le profil du candidat, actualisées chaque jour.</p>
+            <a class="eco-link" href="https://edomatch.com/fr/emplois/country/togo" target="_blank" rel="noopener">edomatch.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>EdoMatch</h4>
-        <p data-i18n-key="stages.s1.i14.p">Agrégateur togolais assisté par IA : rassemble en une seule recherche les offres des principales plateformes du pays, classées selon le profil du candidat, actualisées chaque jour.</p>
-        <a class="eco-link" href="https://edomatch.com/fr/emplois/country/togo" target="_blank" rel="noopener">edomatch.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>TogoTalents</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i15.st">Candidature en un clic, inscription gratuite</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i15.p">Plateforme togolaise de recrutement nouvelle génération : plus de 160 offres actives, plus de 100 entreprises partenaires, candidature en un clic, inscription gratuite.</p>
+            <a class="eco-link" href="https://togotalents.com/" target="_blank" rel="noopener">togotalents.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>TogoTalents</h4>
-        <p data-i18n-key="stages.s1.i15.p">Plateforme togolaise de recrutement nouvelle génération : plus de 160 offres actives, plus de 100 entreprises partenaires, candidature en un clic, inscription gratuite.</p>
-        <a class="eco-link" href="https://togotalents.com/" target="_blank" rel="noopener">togotalents.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>AfricaWork (Togo)</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i16.st">Recrutement panafricain, plutôt pour les cadres</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i16.p">Cabinet de recrutement et chasse de têtes panafricain (37 pays), avec des pages dédiées par poste IT au Togo (ingénieur informatique industrielle, chef de projet informatique, responsable des systèmes d'information). Plutôt orienté cadres qu'offres en volume.</p>
+            <a class="eco-link" href="https://www.africawork.com/recruitment-agency/togo" target="_blank" rel="noopener">africawork.com/togo</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>AfricaWork (Togo)</h4>
-        <p data-i18n-key="stages.s1.i16.p">Cabinet de recrutement et chasse de têtes panafricain (37 pays), avec des pages dédiées par poste IT au Togo (ingénieur informatique industrielle, chef de projet informatique, responsable des systèmes d'information). Plutôt orienté cadres qu'offres en volume.</p>
-        <a class="eco-link" href="https://www.africawork.com/recruitment-agency/togo" target="_blank" rel="noopener">africawork.com/togo</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="brand.optioncarriere">Optioncarriere.tg</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i17.st">Catégorie Informatique : stages et emplois</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i17.p">Filiale togolaise du réseau international Option Carrière, avec une catégorie Informatique dédiée (offres déjà vues : stages Python/Django, administrateurs systèmes, développeurs Laravel/Vue.js).</p>
+            <a class="eco-link" href="https://www.optioncarriere.tg/" target="_blank" rel="noopener">optioncarriere.tg</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="brand.optioncarriere">Optioncarriere.tg</h4>
-        <p data-i18n-key="stages.s1.i17.p">Filiale togolaise du réseau international Option Carrière, avec une catégorie Informatique dédiée. Le site bloque la vérification automatisée directe, mais son contenu (stages Python/Django, administrateurs systèmes, développeurs Laravel/Vue.js) est confirmé par plusieurs sources croisées.</p>
-        <a class="eco-link" href="https://www.optioncarriere.tg/" target="_blank" rel="noopener">optioncarriere.tg</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Wiijob</h3>
+              <span class="dates-status" data-i18n-key="stages.s1.i6.st">Aucune offre au Togo le 30 décembre 2026</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s1.i6.p">Portail généraliste avec une catégorie Informatique très détaillée (développeur, ingénieur systèmes, technicien support, responsable informatique...). Sa page Togo n'affichait aucune offre le 30 décembre 2026 : regarde d'abord les autres plateformes.</p>
+            <a class="eco-link" href="https://wiijob.com/offres-emploi-localisation/togo/" target="_blank" rel="noopener">wiijob.com</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -217,97 +378,257 @@
     <h2 data-i18n-key="stages.s2.h2">Employeurs qui recrutent des profils tech</h2>
     <div class="eco-list">
       <div class="eco-item">
-        <h3 data-i18n-key="org.atd">Agence Togo Digital (ATD)</h3>
-        <p data-i18n-key="stages.s2.i1.p">Agence publique pilotant la digitalisation de l'État togolais. Sa dernière grande vague de recrutement, en juillet 2026 (candidatures jusqu'au 9 juillet), visait surtout des profils tech : développeurs full-stack, front-end, Rust et Odoo, architectes, intégrateurs systèmes, chefs de projet IT, Scrum Masters, UX/UI designer, responsables produit et stagiaires data analyst. Ses offres de novembre 2026 ne sont pas techniques (community manager, formateur, vidéaste…) ; on peut aussi s'inscrire dans sa base de candidats, sur son site.</p>
-        <a class="eco-link" href="https://digital.gouv.tg/recrutements" target="_blank" rel="noopener">digital.gouv.tg/recrutements</a>
-        <a class="eco-link" href="https://www.emploitogo.info/lagence-togo-digital-recrute/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="org.atd">Agence Togo Digital (ATD)</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i1.st">Agence publique, a recruté surtout des profils tech en juillet 2026</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i1.p">Agence publique pilotant la digitalisation de l'État togolais. Sa dernière grande vague de recrutement, en juillet 2026 (candidatures jusqu'au 9 juillet), visait surtout des profils tech : développeurs full-stack, front-end, Rust et Odoo, architectes, intégrateurs systèmes, chefs de projet IT, Scrum Masters, UX/UI designer, responsables produit et stagiaires data analyst. Ses offres de novembre 2026 ne sont pas techniques (community manager, formateur, vidéaste…) ; on peut aussi s'inscrire dans sa base de candidats, sur son site.</p>
+            <a class="eco-link" href="https://digital.gouv.tg/recrutements" target="_blank" rel="noopener">digital.gouv.tg/recrutements</a>
+            <a class="eco-link" href="https://www.emploitogo.info/lagence-togo-digital-recrute/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Cyber Defense Africa (CDA)</h4>
-        <p data-i18n-key="stages.s2.i2.p">Coentreprise entre l'État togolais et Asseco Data Systems, opère le CERT national et un SOC. Recrute analystes SOC, consultants et formateurs en cybersécurité.</p>
-        <a class="eco-link" href="https://www.cda.tg/fr/rejoignez-nous/" target="_blank" rel="noopener">cda.tg/fr/rejoignez-nous</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Cyber Defense Africa (CDA)</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i2.st">Cybersécurité : analystes SOC, consultants, formateurs</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i2.p">Coentreprise entre l'État togolais et Asseco Data Systems, opère le CERT national et un SOC. Recrute analystes SOC, consultants et formateurs en cybersécurité.</p>
+            <a class="eco-link" href="https://www.cda.tg/fr/rejoignez-nous/" target="_blank" rel="noopener">cda.tg/fr/rejoignez-nous</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Moov Africa Togo</h4>
-        <p data-i18n-key="stages.s2.i3.p">Deuxième opérateur télécom du pays. Sa page carrière est un simple formulaire de candidature spontanée (CV, lettre de motivation et poste visé), sans offre publiée (vérifié le 10 novembre 2026).</p>
-        <a class="eco-link" href="https://moov-africa.tg/carriere/" target="_blank" rel="noopener">moov-africa.tg/carriere</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Moov Africa Togo</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i3.st">Candidature spontanée seulement (novembre 2026)</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i3.p">Deuxième opérateur télécom du pays. Sa page carrière est un simple formulaire de candidature spontanée (CV, lettre de motivation et poste visé), sans offre publiée (vérifié le 10 novembre 2026).</p>
+            <a class="eco-link" href="https://moov-africa.tg/carriere/" target="_blank" rel="noopener">moov-africa.tg/carriere</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="stages.h.yas">Yas Togo (ex-Togocom)</h4>
-        <p data-i18n-key="stages.s2.i4.p">Opérateur télécom historique du Togo (fixe, mobile, Mobile Money), né de la fusion de Togo Telecom et Togocel en 2017, rebaptisé Yas Togo en novembre 2024 dans le cadre du rebranding panafricain du groupe Axian (le Mobile Money Tmoney devient Mixx by Yas). Sa page carrière renvoie au portail de recrutement du groupe Axian : en novembre 2026, 7 postes ouverts à Lomé pour Yas et les filiales fintech et banque du groupe, dont un poste tech, ingénieur MLOps et plateforme de données (publié le 26 mars 2026).</p>
-        <a class="eco-link" href="https://yas.tg/particulier/carriere/" target="_blank" rel="noopener">yas.tg/particulier/carriere</a>
-        <a class="eco-link" href="https://axian-group.csod.com/ux/ats/careersite/1/home?c=axian-group&amp;country=tg" target="_blank" rel="noopener">axian-group.csod.com (Togo)</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.h.yas">Yas Togo (ex-Togocom)</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i4.st">7 postes à Lomé, dont 1 tech (novembre 2026)</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i4.p">Opérateur télécom historique du Togo (fixe, mobile, Mobile Money), né de la fusion de Togo Telecom et Togocel en 2017, rebaptisé Yas Togo en novembre 2024 dans le cadre du rebranding panafricain du groupe Axian (le Mobile Money Tmoney devient Mixx by Yas). Sa page carrière renvoie au portail de recrutement du groupe Axian : en novembre 2026, 7 postes ouverts à Lomé pour Yas et les filiales fintech et banque du groupe, dont un poste tech, ingénieur MLOps et plateforme de données (publié le 26 mars 2026).</p>
+            <a class="eco-link" href="https://yas.tg/particulier/carriere/" target="_blank" rel="noopener">yas.tg/particulier/carriere</a>
+            <a class="eco-link" href="https://axian-group.csod.com/ux/ats/careersite/1/home?c=axian-group&amp;country=tg" target="_blank" rel="noopener">axian-group.csod.com (Togo)</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Gozem</h4>
-        <p data-i18n-key="stages.s2.i5.p">Application de mobilité et super-app (courses, livraison, paiement mobile) fondée et lancée à Lomé en 2018, aujourd'hui présente dans plusieurs pays d'Afrique francophone. Ses offres sont publiées sur sa page Breezy HR : en novembre 2026, deux postes tech ouverts notamment à Lomé, QA Engineer (au moins 3 ans d'expérience, français et anglais) et Senior Growth Analyst (analyse de données, SQL), à côté de postes commerciaux et de support. Des offres de développeur back-end et de data engineer y ont aussi été publiées par le passé ; la candidature spontanée est possible.</p>
-        <a class="eco-link" href="https://gozem.co/tg/en/careers/" target="_blank" rel="noopener">gozem.co/tg/en/careers</a>
-        <a class="eco-link" href="https://gozem.breezy.hr/" target="_blank" rel="noopener">gozem.breezy.hr</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Gozem</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i5.st">2 postes tech ouverts (novembre 2026)</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i5.p">Application de mobilité et super-app (courses, livraison, paiement mobile) fondée et lancée à Lomé en 2018, aujourd'hui présente dans plusieurs pays d'Afrique francophone. Ses offres sont publiées sur sa page Breezy HR : en novembre 2026, deux postes tech ouverts notamment à Lomé, QA Engineer (au moins 3 ans d'expérience, français et anglais) et Senior Growth Analyst (analyse de données, SQL), à côté de postes commerciaux et de support. Des offres de développeur back-end et de data engineer y ont aussi été publiées par le passé ; la candidature spontanée est possible.</p>
+            <a class="eco-link" href="https://gozem.co/tg/en/careers/" target="_blank" rel="noopener">gozem.co/tg/en/careers</a>
+            <a class="eco-link" href="https://gozem.breezy.hr/" target="_blank" rel="noopener">gozem.breezy.hr</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="stages.h.boad">BOAD : Banque Ouest Africaine de Développement</h4>
-        <p data-i18n-key="stages.s2.i6.p">Institution financière régionale dont le siège se trouve à Lomé. Programme de stages annuel au siège, avec une filière informatique et cybersécurité (réseaux, systèmes, développement, exploitation et gestion de projets IT) : en 2026, stages du 1er septembre au 30 novembre, candidatures en ligne jusqu'au 10 juillet, réservées aux étudiants ressortissants d'un pays de l'UEMOA.</p>
-        <a class="eco-link" href="https://carrieres.boad.org/" target="_blank" rel="noopener">carrieres.boad.org</a>
-        <a class="eco-link" href="https://www.emploitogo.info/stage-boad-2026/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.h.boad">BOAD : Banque Ouest Africaine de Développement</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i6.st">Stages annuels en informatique, candidatures 2026 closes</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i6.p">Institution financière régionale dont le siège se trouve à Lomé. Programme de stages annuel au siège, avec une filière informatique et cybersécurité (réseaux, systèmes, développement, exploitation et gestion de projets IT) : en 2026, stages du 1er septembre au 30 novembre, candidatures en ligne jusqu'au 10 juillet, réservées aux étudiants ressortissants d'un pays de l'UEMOA.</p>
+            <a class="eco-link" href="https://carrieres.boad.org/" target="_blank" rel="noopener">carrieres.boad.org</a>
+            <a class="eco-link" href="https://www.emploitogo.info/stage-boad-2026/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Ecobank (ETI)</h4>
-        <p data-i18n-key="stages.s2.i7.p">Groupe bancaire panafricain dont le siège se trouve à Lomé, présent dans 35 pays d'Afrique subsaharienne. Ses offres, pour tous ses pays, paraissent sur son portail de recrutement (profils expérimentés et programmes pour jeunes diplômés), accessible depuis sa page Carrières : en novembre 2026, une seule offre en informatique (responsable infrastructure Unix et stockage, au Ghana) et aucune au Togo. Son centre logiciel, eProcess International, a aussi publié des offres d'ingénieur DevOps et de responsable technique virtualisation et stockage, closes en mai et juin 2026.</p>
-        <a class="eco-link" href="https://ecobank.com/group/about-us/careers" target="_blank" rel="noopener">ecobank.com/group/about-us/careers</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Ecobank (ETI)</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i7.st">Aucune offre informatique au Togo (novembre 2026)</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i7.p">Groupe bancaire panafricain dont le siège se trouve à Lomé, présent dans 35 pays d'Afrique subsaharienne. Ses offres, pour tous ses pays, paraissent sur son portail de recrutement (profils expérimentés et programmes pour jeunes diplômés), accessible depuis sa page Carrières : en novembre 2026, une seule offre en informatique (responsable infrastructure Unix et stockage, au Ghana) et aucune au Togo. Son centre logiciel, eProcess International, a aussi publié des offres d'ingénieur DevOps et de responsable technique virtualisation et stockage, closes en mai et juin 2026.</p>
+            <a class="eco-link" href="https://ecobank.com/group/about-us/careers" target="_blank" rel="noopener">ecobank.com/group/about-us/careers</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Orabank Togo</h4>
-        <p data-i18n-key="stages.s2.i8.p">Filiale togolaise du groupe bancaire panafricain Orabank (12 filiales en Afrique de l'Ouest et Centrale). A recruté en 2026 un directeur des systèmes d'information pour Lomé (Bac+4/5 et 10 ans d'expérience) ; les offres du groupe paraissent dans sa rubrique Carrière.</p>
-        <a class="eco-link" href="https://www.orabank.net/fr/groupe/carriere/decouvrir-nos-metiers" target="_blank" rel="noopener">orabank.net</a>
-        <a class="eco-link" href="https://www.emploitogo.info/le-groupe-orabank-recrute-06-03-2026/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Orabank Togo</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i8.st">A recruté un directeur informatique en 2026</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i8.p">Filiale togolaise du groupe bancaire panafricain Orabank (12 filiales en Afrique de l'Ouest et Centrale). A recruté en 2026 un directeur des systèmes d'information pour Lomé (Bac+4/5 et 10 ans d'expérience) ; les offres du groupe paraissent dans sa rubrique Carrière.</p>
+            <a class="eco-link" href="https://www.orabank.net/fr/groupe/carriere/decouvrir-nos-metiers" target="_blank" rel="noopener">orabank.net</a>
+            <a class="eco-link" href="https://www.emploitogo.info/le-groupe-orabank-recrute-06-03-2026/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>BOA-Togo (Bank of Africa)</h4>
-        <p data-i18n-key="stages.s2.i9.p">Filiale togolaise du groupe bancaire panafricain Bank of Africa. Ses offres paraissent sur la page « Offres d'emploi » de son site, qui a déjà publié des postes informatiques (administrateur réseau et système) ; aucune offre en ligne en novembre 2026.</p>
-        <a class="eco-link" href="https://www.boatogo.com/institutionnels/offres-demploi/" target="_blank" rel="noopener">boatogo.com/offres-demploi</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>BOA-Togo (Bank of Africa)</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i9.st">Aucune offre en ligne (novembre 2026)</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i9.p">Filiale togolaise du groupe bancaire panafricain Bank of Africa. Ses offres paraissent sur la page « Offres d'emploi » de son site, qui a déjà publié des postes informatiques (administrateur réseau et système) ; aucune offre en ligne en novembre 2026.</p>
+            <a class="eco-link" href="https://www.boatogo.com/institutionnels/offres-demploi/" target="_blank" rel="noopener">boatogo.com/offres-demploi</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="stages.h.bceao">BCEAO (agence de Lomé)</h4>
-        <p data-i18n-key="stages.s2.i10.p">Banque centrale des huit pays de l'UEMOA, avec une agence nationale à Lomé. Recrute régulièrement des profils informatiques, le plus souvent pour son siège à Dakar (en 2026 : administrateur de bases de données, analyste sécurité des systèmes d'information) : Bac+5 et au moins 2 ans d'expérience, candidats de 18 à 40 ans ressortissants de l'UMOA.</p>
-        <a class="eco-link" href="https://www.bceao.int/fr/content/avis-de-recrutement" target="_blank" rel="noopener">bceao.int</a>
-        <a class="eco-link" href="https://www.emploitogo.info/la-bceao-recrute-28-09-2026/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.h.bceao">BCEAO (agence de Lomé)</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i10.st">Bac+5 et 2 ans d'expérience, le plus souvent à Dakar</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i10.p">Banque centrale des huit pays de l'UEMOA, avec une agence nationale à Lomé. Recrute régulièrement des profils informatiques, le plus souvent pour son siège à Dakar (en 2026 : administrateur de bases de données, analyste sécurité des systèmes d'information) : Bac+5 et au moins 2 ans d'expérience, candidats de 18 à 40 ans ressortissants de l'UMOA.</p>
+            <a class="eco-link" href="https://www.bceao.int/fr/content/avis-de-recrutement" target="_blank" rel="noopener">bceao.int</a>
+            <a class="eco-link" href="https://www.emploitogo.info/la-bceao-recrute-28-09-2026/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="stages.h.ancy">ANCy : Agence Nationale de la Cybersécurité</h4>
-        <p data-i18n-key="stages.s2.i11.p">Agence publique togolaise de régulation et de réponse à incident en cybersécurité (CERT.tg). Son site ne publie pas d'offres d'emploi en novembre 2026 ; en septembre 2026, elle a lancé un appel national pour référencer les talents togolais en cybersécurité (audits, tests d'intrusion, réponse à incident, formation), clos le 30 octobre 2026.</p>
-        <a class="eco-link" href="https://ancy.gouv.tg/" target="_blank" rel="noopener">ancy.gouv.tg</a>
-        <a class="eco-link" href="https://www.togofirst.com/fr/tic/0309-19945-cybersecurite-au-togo-un-appel-pour-rassembler-des-talents-en-matiere-de-defense-numerique" target="_blank" rel="noopener">togofirst.com (2026)</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.h.ancy">ANCy : Agence Nationale de la Cybersécurité</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i11.st">Pas d'offres sur son site (novembre 2026)</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i11.p">Agence publique togolaise de régulation et de réponse à incident en cybersécurité (CERT.tg). Son site ne publie pas d'offres d'emploi en novembre 2026 ; en septembre 2026, elle a lancé un appel national pour référencer les talents togolais en cybersécurité (audits, tests d'intrusion, réponse à incident, formation), clos le 30 octobre 2026.</p>
+            <a class="eco-link" href="https://ancy.gouv.tg/" target="_blank" rel="noopener">ancy.gouv.tg</a>
+            <a class="eco-link" href="https://www.togofirst.com/fr/tic/0309-19945-cybersecurite-au-togo-un-appel-pour-rassembler-des-talents-en-matiere-de-defense-numerique" target="_blank" rel="noopener">togofirst.com (2026)</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Semoa</h4>
-        <p data-i18n-key="stages.s2.i12.p">Fintech togolaise fondée à Lomé en 2016, spécialisée dans le paiement digital et la digitalisation du cash (solution Cashpay), présente dans 14 pays d'Afrique. Ses offres sont publiées sur sa page JOIN : développeur·se fullstack Symfony en CDI à Lomé, et candidature spontanée.</p>
-        <a class="eco-link" href="https://join.com/companies/semoa-groupcom" target="_blank" rel="noopener">join.com/companies/semoa-groupcom</a>
-        <a class="eco-link" href="https://tg.linkedin.com/company/semoa-group" target="_blank" rel="noopener">linkedin.com/company/semoa-group</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Semoa</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i12.st">Développeur·se fullstack à Lomé, candidature spontanée</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i12.p">Fintech togolaise fondée à Lomé en 2016, spécialisée dans le paiement digital et la digitalisation du cash (solution Cashpay), présente dans 14 pays d'Afrique. Ses offres sont publiées sur sa page JOIN : développeur·se fullstack Symfony en CDI à Lomé, et candidature spontanée.</p>
+            <a class="eco-link" href="https://join.com/companies/semoa-groupcom" target="_blank" rel="noopener">join.com/companies/semoa-groupcom</a>
+            <a class="eco-link" href="https://tg.linkedin.com/company/semoa-group" target="_blank" rel="noopener">linkedin.com/company/semoa-group</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>CAGECFI</h4>
-        <p data-i18n-key="stages.s2.i13.p">Cabinet togolais d'expertise informatique et de management créé en 2001 à Lomé, présent dans 11 pays africains à travers ses filiales : éditeur de PERFECT (logiciel de gestion des institutions de microfinance), de solutions de finance digitale et de solutions pour l'État. Recrute régulièrement à Lomé : développeurs Java, Spring, Flutter ou Angular (novembre 2025, avril et septembre 2026) et technicien réseau et sécurité (avril 2026), au niveau Bac+3, le plus souvent avec de l'expérience. Pas d'offres sur son site : les annonces paraissent sur les sites d'emploi togolais, et les candidatures se font par e-mail.</p>
-        <a class="eco-link" href="https://www.linkedin.com/company/cagecfi-sa" target="_blank" rel="noopener">linkedin.com/company/cagecfi-sa</a>
-        <a class="eco-link" href="https://www.emploitogo.info/cagecfi-sa-recrute-14-09-2026-03-postes/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
-        <a class="eco-link" href="mailto:recrutement@cagecfi.com">recrutement@cagecfi.com</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>CAGECFI</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i13.st">Développeurs et techniciens réseau, niveau Bac+3</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i13.p">Cabinet togolais d'expertise informatique et de management créé en 2001 à Lomé, présent dans 11 pays africains à travers ses filiales : éditeur de PERFECT (logiciel de gestion des institutions de microfinance), de solutions de finance digitale et de solutions pour l'État. Recrute régulièrement à Lomé : développeurs Java, Spring, Flutter ou Angular (novembre 2025, avril et septembre 2026) et technicien réseau et sécurité (avril 2026), au niveau Bac+3, le plus souvent avec de l'expérience. Pas d'offres sur son site : les annonces paraissent sur les sites d'emploi togolais, et les candidatures se font par e-mail.</p>
+            <a class="eco-link" href="https://www.linkedin.com/company/cagecfi-sa" target="_blank" rel="noopener">linkedin.com/company/cagecfi-sa</a>
+            <a class="eco-link" href="https://www.emploitogo.info/cagecfi-sa-recrute-14-09-2026-03-postes/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+            <a class="eco-link" href="mailto:recrutement@cagecfi.com">recrutement@cagecfi.com</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Coris Bank International (CBI) Togo</h4>
-        <p data-i18n-key="stages.s2.i14.p">Filiale togolaise du groupe bancaire panafricain Coris Bank International. Les offres de tout le groupe paraissent sur son portail Carrière, qui a déjà publié des postes informatiques (support monétique, sécurité opérationnelle, infrastructures techniques) : en novembre 2026, aucune offre au Togo, et un seul poste informatique, chargé solution IT au Gabon (publié le 4 novembre 2026).</p>
-        <a class="eco-link" href="https://ekhw.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_2001" target="_blank" rel="noopener" data-i18n-key="stages.link.coris">Carrière Coris Bank International</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Coris Bank International (CBI) Togo</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i14.st">Aucune offre au Togo (novembre 2026)</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i14.p">Filiale togolaise du groupe bancaire panafricain Coris Bank International. Les offres de tout le groupe paraissent sur son portail Carrière, qui a déjà publié des postes informatiques (support monétique, sécurité opérationnelle, infrastructures techniques) : en novembre 2026, aucune offre au Togo, et un seul poste informatique, chargé solution IT au Gabon (publié le 4 novembre 2026).</p>
+            <a class="eco-link" href="https://ekhw.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_2001" target="_blank" rel="noopener" data-i18n-key="stages.link.coris">Carrière Coris Bank International</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4>Lomé Container Terminal (LCT)</h4>
-        <p data-i18n-key="stages.s2.i15.p">Premier terminal à conteneurs d'Afrique de l'Ouest (filiale du groupe MSC), au Port autonome de Lomé. Recrute régulièrement (en 2026 : planificateurs des opérations, contrôleur de gestion, directeur des ressources humaines adjoint) ; ses dernières offres en informatique repérées datent de 2022 (administrateur d'applications et de bases de données, technicien IT). Pas de portail carrières : les offres paraissent sur les sites d'emploi togolais.</p>
-        <a class="eco-link" href="https://www.lct-togo.com/" target="_blank" rel="noopener">lct-togo.com</a>
-        <a class="eco-link" href="https://www.emploitogo.info/lome-container-terminal-lct-recrute-15-04-2026-05-postes/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3>Lomé Container Terminal (LCT)</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i15.st">Recrute souvent, mais rarement en informatique</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i15.p">Premier terminal à conteneurs d'Afrique de l'Ouest (filiale du groupe MSC), au Port autonome de Lomé. Recrute régulièrement (en 2026 : planificateurs des opérations, contrôleur de gestion, directeur des ressources humaines adjoint) ; ses dernières offres en informatique repérées datent de 2022 (administrateur d'applications et de bases de données, technicien IT). Pas de portail carrières : les offres paraissent sur les sites d'emploi togolais.</p>
+            <a class="eco-link" href="https://www.lct-togo.com/" target="_blank" rel="noopener">lct-togo.com</a>
+            <a class="eco-link" href="https://www.emploitogo.info/lome-container-terminal-lct-recrute-15-04-2026-05-postes/" target="_blank" rel="noopener">emploitogo.info (2026)</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="stages.h.giz">GIZ Togo : projet ProDigiT</h4>
-        <p data-i18n-key="stages.s2.i18.p">Coopération allemande au Togo : le projet ProDigiT (transformation digitale de l'économie togolaise, de juillet 2022 à avril 2028) appuie l'Agence Togo Digital, les startups et la digitalisation des petites entreprises. Ses offres sont des postes de conseil en économie numérique plutôt que de développement : conseiller·ère junior en compétences digitales (Bac+5, juin 2024), stage de trois mois (Bac+3, février 2025). Les avis de vacance de la GIZ au Togo paraissent sur les sites d'emploi togolais ; candidatures par e-mail.</p>
-        <a class="eco-link" href="https://www.giz.de/en/downloads/giz2025-fr-factsheet-CoFinUE-ProDigiT.pdf" target="_blank" rel="noopener">giz.de (PDF)</a>
-        <a class="eco-link" href="https://emploi.bsmgroupe.com/lagiz-recrute-un-stagiaire-prodigit/" target="_blank" rel="noopener">emploi.bsmgroupe.com (2025)</a>
-        <a class="eco-link" href="mailto:rh-giztogo@giz.de">rh-giztogo@giz.de</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.h.giz">GIZ Togo : projet ProDigiT</h3>
+              <span class="dates-status" data-i18n-key="stages.s2.i18.st">Conseil en économie numérique plutôt que développement</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s2.i18.p">Coopération allemande au Togo : le projet ProDigiT (transformation digitale de l'économie togolaise, de juillet 2022 à avril 2028) appuie l'Agence Togo Digital, les startups et la digitalisation des petites entreprises. Ses offres sont des postes de conseil en économie numérique plutôt que de développement : conseiller·ère junior en compétences digitales (Bac+5, juin 2024), stage de trois mois (Bac+3, février 2025). Les avis de vacance de la GIZ au Togo paraissent sur les sites d'emploi togolais ; candidatures par e-mail.</p>
+            <a class="eco-link" href="https://www.giz.de/en/downloads/giz2025-fr-factsheet-CoFinUE-ProDigiT.pdf" target="_blank" rel="noopener">giz.de (PDF)</a>
+            <a class="eco-link" href="https://emploi.bsmgroupe.com/lagiz-recrute-un-stagiaire-prodigit/" target="_blank" rel="noopener">emploi.bsmgroupe.com (2025)</a>
+            <a class="eco-link" href="mailto:rh-giztogo@giz.de">rh-giztogo@giz.de</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -316,15 +637,35 @@
     <h2 data-i18n-key="stages.s3.h2">Ressources locales à ne pas négliger</h2>
     <div class="eco-list">
       <div class="eco-item">
-        <h3 data-i18n-key="stages.s3.i1.h4">Hubs et incubateurs</h3>
-        <p data-i18n-key="stages.s3.i1.p">Djanta Tech Hub, Nunya-Lab, CUBE et les autres incubateurs togolais accompagnent aussi bien la création de projet que l'accès à un premier stage pratique.</p>
-        <p class="eco-extra" data-i18n-key="stages.s3.i1.woelab">WoeLab, à HubCity (Baguida, Lomé), ouvre par exemple des stages par cohortes, de 6 mois renouvelables, pour les étudiants en fin de cycle et les jeunes diplômés : développement web et mobile, communication et création de contenus, graphisme et design, entre autres. Le dernier appel a fermé le 1er décembre 2026 ; la date du prochain n'est pas encore annoncée. Source : <a href="https://forms.gle/AhpAS45cqEQGo6BQA" target="_blank" rel="noopener">appel à stagiaires de WoeLab (formulaire clos)</a>.</p>
-        <a class="eco-link" href="ecosysteme.html#hubs" data-i18n-key="stages.s3.i1.link">Voir les hubs et incubateurs</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.s3.i1.h4">Hubs et incubateurs</h3>
+              <span class="dates-status" data-i18n-key="stages.s3.i1.st">Un premier stage pratique, par exemple chez WoeLab</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s3.i1.p">Djanta Tech Hub, Nunya-Lab, CUBE et les autres incubateurs togolais accompagnent aussi bien la création de projet que l'accès à un premier stage pratique.</p>
+            <p class="eco-extra" data-i18n-key="stages.s3.i1.woelab">WoeLab, à HubCity (Baguida, Lomé), ouvre par exemple des stages par cohortes, de 6 mois renouvelables, pour les étudiants en fin de cycle et les jeunes diplômés : développement web et mobile, communication et création de contenus, graphisme et design, entre autres. Le dernier appel a fermé le 1er décembre 2026 ; la date du prochain n'est pas encore annoncée. Source : <a href="https://forms.gle/AhpAS45cqEQGo6BQA" target="_blank" rel="noopener">appel à stagiaires de WoeLab (formulaire clos)</a>.</p>
+            <a class="eco-link" href="ecosysteme.html#hubs" data-i18n-key="stages.s3.i1.link">Voir les hubs et incubateurs</a>
+          </div>
+        </details>
       </div>
       <div class="eco-item">
-        <h4 data-i18n-key="stages.s3.i2.h4">Communautés tech</h4>
-        <p data-i18n-key="stages.s3.i2.p">GDG Lomé, PyCon Togo, CoTIA... la majorité des opportunités locales circulent d'abord dans ces réseaux, avant même d'être publiées quelque part.</p>
-        <a class="eco-link" href="ecosysteme.html#communautes" data-i18n-key="stages.s3.i2.link">Voir les communautés</a>
+        <details class="dates-details">
+          <summary>
+            <span class="dates-head">
+              <h3 data-i18n-key="stages.s3.i2.h4">Communautés tech</h3>
+              <span class="dates-status" data-i18n-key="stages.s3.i2.st">Là où les opportunités circulent en premier</span>
+            </span>
+            <svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="dates-body">
+            <p data-i18n-key="stages.s3.i2.p">GDG Lomé, PyCon Togo, CoTIA... la majorité des opportunités locales circulent d'abord dans ces réseaux, avant même d'être publiées quelque part.</p>
+            <a class="eco-link" href="ecosysteme.html#communautes" data-i18n-key="stages.s3.i2.link">Voir les communautés</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -431,7 +772,7 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=213"></script>
+<script src="js/i18n.js?v=214"></script>
 <script src="js/app.js?v=93"></script>
 <script src="js/nav.js?v=34"></script>
 <script src="js/assistant.js?v=7"></script>
