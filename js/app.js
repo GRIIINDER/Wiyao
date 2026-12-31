@@ -2107,7 +2107,7 @@
       { url: "bourses-financement.html", category: "Bourses & financement", categoryEn: "Scholarships & funding", itemSelector: ".eco-item" },
       { url: "stages-emploi.html", category: "Stages & emploi", categoryEn: "Internships & jobs", itemSelector: ".eco-item" },
       { url: "actualites.html", category: "Actualités", categoryEn: "News", itemSelector: ".actu-card", linkSelector: "a.actu-card-btn" },
-      { url: "temoignages.html", category: "Témoignages", categoryEn: "Testimonials", itemSelector: ".eco-item" },
+      { url: "temoignages.html", category: "Témoignages", categoryEn: "Testimonials", itemSelector: ".eco-item", headingSelector: "h3, h4, .portrait-name" },
       { url: "faq.html", category: "FAQ", categoryEn: "FAQ", itemSelector: ".faq-item", headingSelector: "summary", linkSelector: null }
     ];
 
@@ -2121,6 +2121,10 @@
             const desc = item.querySelector("p");
             const link = page.linkSelector === null ? null : item.querySelector(page.linkSelector || "a.eco-link");
             if (!heading) return;
+            // Rôle d'un portrait ou d'une réalisation (temoignages.html) : cherchable
+            // dans les deux langues, sans être affiché dans le résultat.
+            const role = item.querySelector(".portrait-role");
+            const roleText = role ? role.textContent.trim() + " " + i18nText(role, "en") : "";
             // L'ancre peut être portée par l'item lui-même (ex. faq.html : les
             // <details> ciblés par d'autres pages ont leur propre id, pas de
             // <section id> autour) ou par une <section id> englobante (ex.
@@ -2130,7 +2134,7 @@
             index.push(indexEntry(
               { title: heading.textContent.trim(), description: desc ? desc.textContent.trim() : "", category: page.category },
               { title: i18nText(heading, "en"), description: i18nText(desc, "en"), category: page.categoryEn },
-              { url: anchorId ? `${page.url}#${anchorId}` : page.url, externalUrl: link ? link.getAttribute("href") : null }
+              { url: anchorId ? `${page.url}#${anchorId}` : page.url, externalUrl: link ? link.getAttribute("href") : null, keywords: roleText }
             ));
           });
         })
