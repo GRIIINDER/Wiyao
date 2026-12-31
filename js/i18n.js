@@ -1145,8 +1145,14 @@
     "temoin.s4.r1.source": { fr: "Fiche Google Play", en: "Google Play listing" },
     "temoin.s3.h2": { fr: "Ils l'ont fait", en: "They did it" },
     "temoin.s3.desc": {
-      fr: "Des togolais·es qui ont construit une carrière ou une entreprise dans la tech : parcours vérifiés et sourcés, pas des exemples inventés.",
-      en: "Togolese people who built a career or a company in tech: verified, sourced stories, not made-up examples.",
+      fr: "Des Togolais·es qui ont gagné un concours national, construit une carrière ou créé une entreprise dans la tech : parcours vérifiés et sourcés, pas des exemples inventés.",
+      en: "Togolese people who won a national contest, built a career or started a company in tech: verified, sourced stories, not made-up examples.",
+    },
+    "temoin.s3.p9.name": { fr: "Équipe Z3n_", en: "Team Z3n_" },
+    "temoin.s3.p9.role": { fr: "Étudiants, vainqueurs du CTF national 2026", en: "Students, winners of the 2026 national CTF" },
+    "temoin.s3.p9.p": {
+      fr: "Quatre étudiants, dont une étudiante en master 1 de cybersécurité à IPNET, l'école du capitaine. En novembre 2026, ils remportent à Lomé le CTF national, le concours de cybersécurité de l'ANCy, après une finale de 24 heures sans pause contre neuf autres équipes. Le concours est présenté sur la page <a href=\"ecosysteme.html#communautes\">Écosystème</a>, et ce métier s'apprend : <a href=\"roadmap.html?id=pentester\">roadmap Pentester / Ethical Hacker</a>.",
+      en: "Four students, including a woman in the first year of a master's in cybersecurity at IPNET, the captain's school. In November 2026, in Lomé, they won the national CTF, ANCy's cybersecurity contest, after a 24-hour non-stop final against nine other teams. The contest is described on the <a href=\"ecosysteme.html#communautes\">Ecosystem</a> page, and you can learn this job: <a href=\"roadmap.html?id=pentester\">Pentester / Ethical Hacker roadmap</a>.",
     },
     "temoin.s3.p1.role": { fr: "Fondateur de WoeLab", en: "Founder of WoeLab" },
     "temoin.s3.p1.p": {
