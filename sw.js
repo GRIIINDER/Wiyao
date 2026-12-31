@@ -1,4 +1,4 @@
-const CACHE_NAME = "wiyao-v532";
+const CACHE_NAME = "wiyao-v533";
 
 const PRECACHE_URLS = [
   "icons/hero/parcours.svg",

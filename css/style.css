@@ -6733,7 +6733,7 @@ main .dates-rolling-title {
   outline-offset: -4px;
 }
 
-.dates-details > summary h3 {
+.dates-details > summary :is(h3, h4) {
   margin: 0 0 4px;
 }
 
@@ -6765,7 +6765,7 @@ main .dates-details > summary .dates-status {
     padding: 14px 18px;
   }
 
-  .dates-details > summary h3 {
+  .dates-details > summary :is(h3, h4) {
     font-size: 18px;
   }
 
